@@ -18,6 +18,7 @@ const FIGHTERS := [
 
 const STAGES := [
 	{"name": "Colosseum", "path": "res://scenes/stages/colosseum.tscn"}, 
+	{"name": "Altar", "path": "res://scenes/stages/altar.tscn"},
 ]
 const SHAKE_LEVELS := [0.0, 0.5, 1.0, 1.5]
 const SHAKE_NAMES := ["Off", "Low", "Normal", "Strong"]
