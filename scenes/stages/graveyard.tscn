@@ -1,0 +1,1528 @@
+[gd_scene format=3 uid="uid://bf62oqpa2qdnj"]
+
+[ext_resource type="Script" uid="uid://dv7xnnixwsbx7" path="res://scenes/stages/stage.gd" id="1_1gvfy"]
+[ext_resource type="Script" uid="uid://bw6x4lc8ps2dr" path="res://scenes/stages/blast_zone.gd" id="2_n5wds"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flr40"]
+size = Vector2(20, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyk7v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tombL"]
+size = Vector2(50, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tombR"]
+size = Vector2(50, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20vcf"]
+size = Vector2(4000, 2500)
+
+[sub_resource type="Animation" id="Animation_drift"]
+resource_name = "drift"
+length = 40.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sky/Crows:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 26, 40),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1560, -50), Vector2(1560, -50)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sky/Clouds:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 20, 40),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-50, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Backdrop/FogBack/BankA:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 20, 40),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(70, 0), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Backdrop/FogBack/BankB:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 20, 40),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-60, 0), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Backdrop/ValleyFog:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 20, 40),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-80, 6), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FrontMist:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 20, 40),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(60, 0), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Backdrop/Mausoleum/DoorGlow:modulate")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 10, 20, 30, 40),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.45), Color(1, 1, 1, 1), Color(1, 1, 1, 0.6), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_drift"]
+_data = {
+&"drift": SubResource("Animation_drift")
+}
+
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "flicker"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Backdrop/Lanterns/TreeLantern/Glow:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.7, 1.05, 1.4, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.72), Color(1, 1, 1, 0.95), Color(1, 1, 1, 0.68), Color(1, 1, 1, 0.9), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Backdrop/Lanterns/WallLantern/Glow:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.65, 1, 1.35, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.8), Color(1, 1, 1, 1), Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.95), Color(1, 1, 1, 0.75), Color(1, 1, 1, 0.8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sky/ChapelWindow:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.95), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sky/Crows/Crow1:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.35), Vector2(1, 1), Vector2(1, 0.35), Vector2(1, 1), Vector2(1, 0.35), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sky/Crows/Crow2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.3), Vector2(0.8, 0.8), Vector2(0.8, 0.3), Vector2(0.8, 0.8), Vector2(0.8, 0.3), Vector2(0.8, 0.8), Vector2(0.8, 0.3)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sky/Crows/Crow3:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.9, 1.35, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.7, 0.7), Vector2(0.7, 0.25), Vector2(0.7, 0.7), Vector2(0.7, 0.25), Vector2(0.7, 0.7)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flicker"]
+_data = {
+&"flicker": SubResource("Animation_flicker")
+}
+
+[node name="Graveyard" type="Node2D" unique_id=822249924]
+script = ExtResource("1_1gvfy")
+stage_name = "Graveyard"
+
+[node name="Sky" type="CanvasLayer" parent="." unique_id=1739500001]
+editor_description = "Far layer: green-black night, a thin sickly crescent moon, cloud streaks, far hills with a chapel and crosses, valley fog and passing crows. Layer -1 draws behind the world and ignores the camera, so it always fills the screen."
+layer = -1
+
+[node name="SkyUpper" type="Polygon2D" parent="Sky" unique_id=1739500002]
+polygon = PackedVector2Array(-200, -200, 1352, -200, 1352, 250, -200, 250)
+vertex_colors = PackedColorArray(0.012, 0.022, 0.026, 1, 0.012, 0.022, 0.026, 1, 0.04, 0.072, 0.07, 1, 0.04, 0.072, 0.07, 1)
+
+[node name="SkyLower" type="Polygon2D" parent="Sky" unique_id=1739500003]
+polygon = PackedVector2Array(-200, 250, 1352, 250, 1352, 420, -200, 420)
+vertex_colors = PackedColorArray(0.04, 0.072, 0.07, 1, 0.04, 0.072, 0.07, 1, 0.1, 0.155, 0.135, 1, 0.1, 0.155, 0.135, 1)
+
+[node name="SkyBottom" type="Polygon2D" parent="Sky" unique_id=1739500004]
+polygon = PackedVector2Array(-200, 420, 1352, 420, 1352, 848, -200, 848)
+vertex_colors = PackedColorArray(0.1, 0.155, 0.135, 1, 0.1, 0.155, 0.135, 1, 0.05, 0.08, 0.075, 1, 0.05, 0.08, 0.075, 1)
+
+[node name="MoonHaloOuter" type="Polygon2D" parent="Sky" unique_id=1739500005]
+position = Vector2(760, 82)
+scale = Vector2(1.9, 1.9)
+color = Color(0.7, 0.85, 0.55, 0.05)
+polygon = PackedVector2Array(48, 0, 46.36, 12.42, 41.57, 24, 33.94, 33.94, 24, 41.57, 12.42, 46.36, 0, 48, -12.42, 46.36, -24, 41.57, -33.94, 33.94, -41.57, 24, -46.36, 12.42, -48, 0, -46.36, -12.42, -41.57, -24, -33.94, -33.94, -24, -41.57, -12.42, -46.36, 0, -48, 12.42, -46.36, 24, -41.57, 33.94, -33.94, 41.57, -24, 46.36, -12.42)
+
+[node name="MoonHalo" type="Polygon2D" parent="Sky" unique_id=1739500006]
+position = Vector2(760, 82)
+scale = Vector2(1.1, 1.1)
+color = Color(0.75, 0.9, 0.6, 0.07)
+polygon = PackedVector2Array(48, 0, 46.36, 12.42, 41.57, 24, 33.94, 33.94, 24, 41.57, 12.42, 46.36, 0, 48, -12.42, 46.36, -24, 41.57, -33.94, 33.94, -41.57, 24, -46.36, 12.42, -48, 0, -46.36, -12.42, -41.57, -24, -33.94, -33.94, -24, -41.57, -12.42, -46.36, 0, -48, 12.42, -46.36, 24, -41.57, 33.94, -33.94, 41.57, -24, 46.36, -12.42)
+
+[node name="Moon" type="Polygon2D" parent="Sky" unique_id=1739500007]
+editor_description = "Thin crescent: the outer edge is a half circle (radius 34), the inner edge a half ellipse (22 wide), so it is 12 px thick in the middle and pointed at the tips. Tilted with rotation."
+position = Vector2(760, 82)
+rotation = -0.45
+color = Color(0.86, 0.9, 0.66, 1)
+polygon = PackedVector2Array(0, -34, -13.01, -31.41, -24.04, -24.04, -31.41, -13.01, -34, 0, -31.41, 13.01, -24.04, 24.04, -13.01, 31.41, 0, 34, -8.42, 31.41, -15.56, 24.04, -20.33, 13.01, -22, 0, -20.33, -13.01, -15.56, -24.04, -8.42, -31.41)
+
+[node name="Clouds" type="Node2D" parent="Sky" unique_id=1739500008]
+editor_description = "Thin moonlit cloud streaks. AmbientPlayer slides the group slowly left and back."
+
+[node name="Cloud1" type="Polygon2D" parent="Sky/Clouds" unique_id=1739500009]
+position = Vector2(700, 98)
+color = Color(0.14, 0.2, 0.19, 0.6)
+polygon = PackedVector2Array(-170, 0, -120, -7, -40, -10, 40, -8, 130, -5, 190, 0, 120, 5, 20, 7, -80, 6)
+
+[node name="Cloud2" type="Polygon2D" parent="Sky/Clouds" unique_id=1739500010]
+position = Vector2(300, 175)
+color = Color(0.12, 0.18, 0.17, 0.5)
+polygon = PackedVector2Array(-140, 0, -90, -6, -10, -9, 70, -6, 150, 0, 80, 5, -30, 6)
+
+[node name="Cloud3" type="Polygon2D" parent="Sky/Clouds" unique_id=1739500011]
+position = Vector2(1000, 215)
+color = Color(0.12, 0.18, 0.17, 0.45)
+polygon = PackedVector2Array(-120, 0, -60, -8, 20, -10, 100, -6, 160, 0, 90, 6, -20, 7)
+
+[node name="Cloud4" type="Polygon2D" parent="Sky/Clouds" unique_id=1739500012]
+position = Vector2(480, 52)
+color = Color(0.1, 0.15, 0.15, 0.45)
+polygon = PackedVector2Array(-90, 0, -50, -5, 10, -7, 70, -4, 110, 0, 50, 4, -30, 5)
+
+[node name="FarHills" type="Polygon2D" parent="Sky" unique_id=1739500013]
+color = Color(0.032, 0.055, 0.05, 1)
+polygon = PackedVector2Array(-200, 392, -80, 380, 60, 388, 200, 368, 340, 380, 470, 372, 600, 386, 740, 376, 860, 384, 960, 372, 1060, 366, 1160, 378, 1260, 370, 1352, 382, 1352, 848, -200, 848)
+
+[node name="FarGraves" type="Node2D" parent="Sky" unique_id=1739500014]
+editor_description = "Tiny crosses, stones and a chapel on the far ridge. The children are white; this group's modulate tints them the same colour as FarHills so they read as one silhouette."
+modulate = Color(0.032, 0.055, 0.05, 1)
+
+[node name="FarCross1" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500015]
+position = Vector2(120, 383)
+rotation = 0.1
+polygon = PackedVector2Array(-1, 0, -1, -9, -4, -9, -4, -11, -1, -11, -1, -14, 1, -14, 1, -11, 4, -11, 4, -9, 1, -9, 1, 0)
+
+[node name="FarStone1" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500016]
+position = Vector2(140, 382)
+polygon = PackedVector2Array(-4, 0, -4, -6, -3, -8, 0, -9, 3, -8, 4, -6, 4, 0)
+
+[node name="FarCross2" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500017]
+position = Vector2(300, 380)
+rotation = -0.12
+polygon = PackedVector2Array(-1, 0, -1, -9, -4, -9, -4, -11, -1, -11, -1, -14, 1, -14, 1, -11, 4, -11, 4, -9, 1, -9, 1, 0)
+
+[node name="FarStone2" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500018]
+position = Vector2(520, 382)
+polygon = PackedVector2Array(-4, 0, -4, -6, -3, -8, 0, -9, 3, -8, 4, -6, 4, 0)
+
+[node name="FarStone3" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500019]
+position = Vector2(536, 383)
+rotation = 0.15
+polygon = PackedVector2Array(-4, 0, -4, -6, -3, -8, 0, -9, 3, -8, 4, -6, 4, 0)
+
+[node name="FarCross3" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500020]
+position = Vector2(690, 382)
+rotation = 0.08
+polygon = PackedVector2Array(-1, 0, -1, -9, -4, -9, -4, -11, -1, -11, -1, -14, 1, -14, 1, -11, 4, -11, 4, -9, 1, -9, 1, 0)
+
+[node name="FarCross4" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500021]
+position = Vector2(1200, 378)
+rotation = -0.1
+polygon = PackedVector2Array(-1, 0, -1, -9, -4, -9, -4, -11, -1, -11, -1, -14, 1, -14, 1, -11, 4, -11, 4, -9, 1, -9, 1, 0)
+
+[node name="FarStone4" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500022]
+position = Vector2(1170, 380)
+polygon = PackedVector2Array(-4, 0, -4, -6, -3, -8, 0, -9, 3, -8, 4, -6, 4, 0)
+
+[node name="FarCross5" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500023]
+position = Vector2(820, 384)
+rotation = 0.14
+polygon = PackedVector2Array(-1, 0, -1, -9, -4, -9, -4, -11, -1, -11, -1, -14, 1, -14, 1, -11, 4, -11, 4, -9, 1, -9, 1, 0)
+
+[node name="Chapel" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500024]
+editor_description = "Far chapel: a steeple on the left and a gabled roof. Its base sinks into the hill."
+polygon = PackedVector2Array(978, 384, 978, 306, 986, 284, 994, 306, 994, 330, 1019, 316, 1044, 330, 1044, 384)
+
+[node name="SpireCross" type="Polygon2D" parent="Sky/FarGraves" unique_id=1739500025]
+position = Vector2(986, 286)
+scale = Vector2(0.8, 0.8)
+polygon = PackedVector2Array(-1, 0, -1, -9, -4, -9, -4, -11, -1, -11, -1, -14, 1, -14, 1, -11, 4, -11, 4, -9, 1, -9, 1, 0)
+
+[node name="ChapelWindowGlow" type="Polygon2D" parent="Sky" unique_id=1739500026]
+position = Vector2(1017, 348)
+scale = Vector2(0.3, 0.3)
+color = Color(1, 0.65, 0.3, 0.1)
+polygon = PackedVector2Array(48, 0, 46.36, 12.42, 41.57, 24, 33.94, 33.94, 24, 41.57, 12.42, 46.36, 0, 48, -12.42, 46.36, -24, 41.57, -33.94, 33.94, -41.57, 24, -46.36, 12.42, -48, 0, -46.36, -12.42, -41.57, -24, -33.94, -33.94, -24, -41.57, -12.42, -46.36, 0, -48, 12.42, -46.36, 24, -41.57, 33.94, -33.94, 41.57, -24, 46.36, -12.42)
+
+[node name="ChapelWindow" type="Polygon2D" parent="Sky" unique_id=1739500027]
+editor_description = "One warm lit window in the far chapel. FlickerPlayer flickers it a little."
+color = Color(1, 0.72, 0.36, 0.85)
+polygon = PackedVector2Array(1014, 352, 1014, 345, 1017, 341, 1020, 345, 1020, 352)
+
+[node name="FarFog" type="Polygon2D" parent="Sky" unique_id=1739500028]
+polygon = PackedVector2Array(-200, 360, 1352, 360, 1352, 848, -200, 848)
+vertex_colors = PackedColorArray(0.35, 0.5, 0.46, 0, 0.35, 0.5, 0.46, 0, 0.35, 0.5, 0.46, 0.22, 0.35, 0.5, 0.46, 0.22)
+
+[node name="Crows" type="Node2D" parent="Sky" unique_id=1739500029]
+editor_description = "Three crows that start off-screen left. AmbientPlayer flies the group across the sky (26 s), then they wait off-screen right until the 40 s loop restarts. FlickerPlayer flaps their wings with scale."
+
+[node name="Crow1" type="Polygon2D" parent="Sky/Crows" unique_id=1739500030]
+position = Vector2(-60, 130)
+color = Color(0.01, 0.02, 0.02, 1)
+polygon = PackedVector2Array(-12, -2, -6, -5, -1, -1, 0, -2, 1, -1, 6, -5, 12, -2, 6, -2, 1, 2, 0, 3, -1, 2, -6, -2)
+
+[node name="Crow2" type="Polygon2D" parent="Sky/Crows" unique_id=1739500031]
+position = Vector2(-100, 150)
+scale = Vector2(0.8, 0.3)
+color = Color(0.01, 0.02, 0.02, 1)
+polygon = PackedVector2Array(-12, -2, -6, -5, -1, -1, 0, -2, 1, -1, 6, -5, 12, -2, 6, -2, 1, 2, 0, 3, -1, 2, -6, -2)
+
+[node name="Crow3" type="Polygon2D" parent="Sky/Crows" unique_id=1739500032]
+position = Vector2(-130, 118)
+scale = Vector2(0.7, 0.7)
+color = Color(0.01, 0.02, 0.02, 1)
+polygon = PackedVector2Array(-12, -2, -6, -5, -1, -1, 0, -2, 1, -1, 6, -5, 12, -2, 6, -2, 1, 2, 0, 3, -1, 2, -6, -2)
+
+[node name="Backdrop" type="Node2D" parent="." unique_id=1739500033]
+editor_description = "Decoration only: no physics bodies in here. z_index -10 keeps it behind the floor, platform, tombstones, players, crates and bullets. Children draw in tree order (top of the list = furthest back)."
+z_index = -10
+
+[node name="TreeLeft" type="Node2D" parent="Backdrop" unique_id=1739500034]
+editor_description = "Gnarled dead tree, built from round-jointed Line2Ds (trunk thick, twigs thin). The white lines are tinted dark by this node's modulate. Drawn before BackHill so the hill hides the trunk's base."
+modulate = Color(0.025, 0.04, 0.038, 1)
+position = Vector2(30, 418)
+
+[node name="Trunk" type="Line2D" parent="Backdrop/TreeLeft" unique_id=1739500035]
+points = PackedVector2Array(0, 12, 5, -50, -2, -105, 8, -150)
+width = 16.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BranchA" type="Line2D" parent="Backdrop/TreeLeft" unique_id=1739500036]
+points = PackedVector2Array(2, -95, 36, -120, 74, -116, 104, -140)
+width = 7.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TwigA" type="Line2D" parent="Backdrop/TreeLeft" unique_id=1739500037]
+points = PackedVector2Array(74, -116, 92, -98, 114, -98)
+width = 3.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BranchB" type="Line2D" parent="Backdrop/TreeLeft" unique_id=1739500038]
+points = PackedVector2Array(6, -138, -26, -166, -52, -162, -72, -190)
+width = 6.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BranchC" type="Line2D" parent="Backdrop/TreeLeft" unique_id=1739500039]
+points = PackedVector2Array(8, -150, 20, -196, 46, -220, 54, -248)
+width = 5.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TwigC1" type="Line2D" parent="Backdrop/TreeLeft" unique_id=1739500040]
+points = PackedVector2Array(20, -196, -2, -226)
+width = 3.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TwigC2" type="Line2D" parent="Backdrop/TreeLeft" unique_id=1739500041]
+points = PackedVector2Array(46, -220, 76, -226)
+width = 2.5
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TreeRight" type="Node2D" parent="Backdrop" unique_id=1739500042]
+editor_description = "Bigger gnarled tree off the right ledge. A crow perches on the left branch; the lantern in Lanterns hangs from the end of BranchR1."
+modulate = Color(0.025, 0.04, 0.038, 1)
+position = Vector2(1270, 416)
+
+[node name="Trunk" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500043]
+points = PackedVector2Array(0, 12, -5, -50, 5, -110, -4, -160)
+width = 22.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TrunkUpper" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500044]
+points = PackedVector2Array(-4, -160, 4, -208, -6, -258)
+width = 12.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BranchL1" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500045]
+points = PackedVector2Array(-2, -125, -40, -156, -70, -148, -100, -182)
+width = 8.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TwigL1" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500046]
+points = PackedVector2Array(-70, -148, -90, -128, -112, -130)
+width = 3.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BranchR1" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500047]
+points = PackedVector2Array(4, -105, 40, -136, 62, -164, 96, -172)
+width = 8.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TwigR1" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500048]
+points = PackedVector2Array(62, -164, 70, -200, 90, -218)
+width = 3.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BranchL2" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500049]
+points = PackedVector2Array(-4, -196, -38, -228, -48, -266)
+width = 5.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BranchR2" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500050]
+points = PackedVector2Array(2, -216, 36, -242, 70, -246, 84, -272)
+width = 5.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TwigTop" type="Line2D" parent="Backdrop/TreeRight" unique_id=1739500051]
+points = PackedVector2Array(-6, -258, -14, -296)
+width = 3.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="PerchedCrow" type="Polygon2D" parent="Backdrop/TreeRight" unique_id=1739500052]
+position = Vector2(-100, -187)
+polygon = PackedVector2Array(-8, 2, -5, -4, 1, -7, 3, -12, 6, -13, 9, -11, 12, -11, 8, -9, 7, -5, 5, 0, 2, 3, -2, 3)
+
+[node name="BackHill" type="Polygon2D" parent="Backdrop" unique_id=1739500053]
+editor_description = "The cemetery ridge behind the arena. Its top sits 50-80 px above the floor; BackHillFade fades it out below."
+color = Color(0.045, 0.078, 0.07, 1)
+polygon = PackedVector2Array(-800, 430, -560, 414, -360, 420, -170, 404, -40, 410, 120, 398, 300, 406, 480, 394, 660, 402, 840, 390, 1000, 400, 1160, 392, 1300, 406, 1460, 396, 1640, 414, 1952, 424, 1952, 520, -800, 520)
+
+[node name="BackHillFade" type="Polygon2D" parent="Backdrop" unique_id=1739500054]
+polygon = PackedVector2Array(-800, 520, 1952, 520, 1952, 720, -800, 720)
+vertex_colors = PackedColorArray(0.045, 0.078, 0.07, 1, 0.045, 0.078, 0.07, 1, 0.045, 0.078, 0.07, 0, 0.045, 0.078, 0.07, 0)
+
+[node name="Mausoleum" type="Node2D" parent="Backdrop" unique_id=1739500055]
+editor_description = "Small columned tomb on the ridge past the left ledge. AmbientPlayer slowly pulses the faint glow in its doorway."
+position = Vector2(-170, 408)
+
+[node name="Body" type="Polygon2D" parent="Backdrop/Mausoleum" unique_id=1739500056]
+color = Color(0.065, 0.1, 0.09, 1)
+polygon = PackedVector2Array(-74, 0, -74, -8, -68, -8, -68, -80, -76, -80, 0, -116, 76, -80, 68, -80, 68, -8, 74, -8, 74, 0)
+
+[node name="Column1" type="Polygon2D" parent="Backdrop/Mausoleum" unique_id=1739500057]
+color = Color(0.085, 0.125, 0.112, 1)
+polygon = PackedVector2Array(-58, -8, -50, -8, -50, -78, -58, -78)
+
+[node name="Column2" type="Polygon2D" parent="Backdrop/Mausoleum" unique_id=1739500058]
+color = Color(0.085, 0.125, 0.112, 1)
+polygon = PackedVector2Array(-40, -8, -32, -8, -32, -78, -40, -78)
+
+[node name="Column3" type="Polygon2D" parent="Backdrop/Mausoleum" unique_id=1739500059]
+color = Color(0.085, 0.125, 0.112, 1)
+polygon = PackedVector2Array(32, -8, 40, -8, 40, -78, 32, -78)
+
+[node name="Column4" type="Polygon2D" parent="Backdrop/Mausoleum" unique_id=1739500060]
+color = Color(0.085, 0.125, 0.112, 1)
+polygon = PackedVector2Array(50, -8, 58, -8, 58, -78, 50, -78)
+
+[node name="Door" type="Polygon2D" parent="Backdrop/Mausoleum" unique_id=1739500061]
+color = Color(0.012, 0.02, 0.02, 1)
+polygon = PackedVector2Array(-17, -8, -17, -46, -12, -54, 0, -58, 12, -54, 17, -46, 17, -8)
+
+[node name="DoorGlow" type="Polygon2D" parent="Backdrop/Mausoleum" unique_id=1739500062]
+color = Color(0.55, 0.8, 0.45, 0.12)
+polygon = PackedVector2Array(-13, -8, -13, -44, -9, -50, 0, -53, 9, -50, 13, -44, 13, -8)
+
+[node name="Finial" type="Polygon2D" parent="Backdrop/Mausoleum" unique_id=1739500063]
+position = Vector2(0, -114)
+color = Color(0.065, 0.1, 0.09, 1)
+polygon = PackedVector2Array(-2, 0, -2, -10, -6, -10, -6, -13, -2, -13, -2, -17, 2, -17, 2, -13, 6, -13, 6, -10, 2, -10, 2, 0)
+
+[node name="BackGraves" type="Node2D" parent="Backdrop" unique_id=1739500064]
+editor_description = "Crooked background graves on the ridge: small, dark and low-contrast so they never look like the solid tombstones. White polygons tinted by this node's modulate."
+modulate = Color(0.075, 0.115, 0.1, 1)
+
+[node name="Grave1" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500065]
+position = Vector2(-300, 419)
+rotation = 0.12
+polygon = PackedVector2Array(-2.5, 0, -2.5, -24, -9, -24, -9, -29, -2.5, -29, -2.5, -36, 2.5, -36, 2.5, -29, 9, -29, 9, -24, 2.5, -24, 2.5, 0)
+
+[node name="Grave2" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500066]
+position = Vector2(-20, 412)
+rotation = -0.1
+scale = Vector2(0.8, 0.8)
+polygon = PackedVector2Array(-12, 0, -12, -22, -10, -28, -5, -32, 0, -33, 5, -32, 10, -28, 12, -22, 12, 0)
+
+[node name="Grave3" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500067]
+position = Vector2(150, 403)
+rotation = -0.14
+scale = Vector2(0.85, 0.85)
+polygon = PackedVector2Array(-2.5, 0, -2.5, -24, -9, -24, -9, -29, -2.5, -29, -2.5, -36, 2.5, -36, 2.5, -29, 9, -29, 9, -24, 2.5, -24, 2.5, 0)
+
+[node name="Grave4" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500068]
+position = Vector2(215, 406)
+rotation = 0.08
+scale = Vector2(0.75, 0.75)
+polygon = PackedVector2Array(-12, 0, -12, -22, -10, -28, -5, -32, 0, -33, 5, -32, 10, -28, 12, -22, 12, 0)
+
+[node name="Grave5" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500069]
+position = Vector2(380, 404)
+scale = Vector2(0.9, 0.9)
+polygon = PackedVector2Array(-11, 0, -11, -20, -4, -24, 2, -19, 6, -23, 11, -21, 11, 0)
+
+[node name="Grave6" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500070]
+position = Vector2(540, 400)
+scale = Vector2(0.8, 0.8)
+polygon = PackedVector2Array(-7, 0, -5, -44, 0, -52, 5, -44, 7, 0)
+
+[node name="Grave7" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500071]
+position = Vector2(610, 403)
+rotation = -0.12
+scale = Vector2(0.7, 0.7)
+polygon = PackedVector2Array(-12, 0, -12, -22, -10, -28, -5, -32, 0, -33, 5, -32, 10, -28, 12, -22, 12, 0)
+
+[node name="Grave8" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500072]
+position = Vector2(760, 399)
+rotation = 0.1
+scale = Vector2(0.9, 0.9)
+polygon = PackedVector2Array(-2.5, 0, -2.5, -24, -9, -24, -9, -29, -2.5, -29, -2.5, -36, 2.5, -36, 2.5, -29, 9, -29, 9, -24, 2.5, -24, 2.5, 0)
+
+[node name="Grave9" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500073]
+position = Vector2(960, 401)
+rotation = -0.06
+scale = Vector2(0.85, 0.85)
+polygon = PackedVector2Array(-11, 0, -11, -20, -4, -24, 2, -19, 6, -23, 11, -21, 11, 0)
+
+[node name="Grave10" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500074]
+position = Vector2(1040, 402)
+rotation = -0.18
+scale = Vector2(0.8, 0.8)
+polygon = PackedVector2Array(-2.5, 0, -2.5, -24, -9, -24, -9, -29, -2.5, -29, -2.5, -36, 2.5, -36, 2.5, -29, 9, -29, 9, -24, 2.5, -24, 2.5, 0)
+
+[node name="Grave11" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500075]
+position = Vector2(1130, 397)
+rotation = 0.12
+scale = Vector2(0.85, 0.85)
+polygon = PackedVector2Array(-12, 0, -12, -22, -10, -28, -5, -32, 0, -33, 5, -32, 10, -28, 12, -22, 12, 0)
+
+[node name="Grave12" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500076]
+position = Vector2(1380, 405)
+polygon = PackedVector2Array(-7, 0, -5, -44, 0, -52, 5, -44, 7, 0)
+
+[node name="Grave13" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500077]
+position = Vector2(1500, 404)
+rotation = 0.2
+polygon = PackedVector2Array(-2.5, 0, -2.5, -24, -9, -24, -9, -29, -2.5, -29, -2.5, -36, 2.5, -36, 2.5, -29, 9, -29, 9, -24, 2.5, -24, 2.5, 0)
+
+[node name="Grave14" type="Polygon2D" parent="Backdrop/BackGraves" unique_id=1739500078]
+position = Vector2(-420, 422)
+rotation = -0.1
+polygon = PackedVector2Array(-12, 0, -12, -22, -10, -28, -5, -32, 0, -33, 5, -32, 10, -28, 12, -22, 12, 0)
+
+[node name="LampPost" type="Line2D" parent="Backdrop" unique_id=1739500079]
+editor_description = "Iron lamp post next to the mausoleum; WallLantern hangs from the end of its arm."
+points = PackedVector2Array(-70, 412, -70, 330, -66, 323, -58, 321, -52, 324)
+width = 3.0
+default_color = Color(0.025, 0.035, 0.035, 1)
+joint_mode = 2
+
+[node name="FogBack" type="Node2D" parent="Backdrop" unique_id=1739500080]
+editor_description = "Two banks of rolling fog over the ridge, wider than the camera area so their ends never show. AmbientPlayer drifts them in opposite directions."
+
+[node name="BankA" type="Polygon2D" parent="Backdrop/FogBack" unique_id=1739500081]
+polygon = PackedVector2Array(-900, 398, -700, 384, -500, 396, -300, 380, -100, 394, 100, 382, 300, 396, 500, 384, 700, 398, 900, 384, 1100, 396, 1300, 382, 1500, 394, 1700, 384, 2050, 396, 2050, 540, -900, 540)
+vertex_colors = PackedColorArray(0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0.08, 0.4, 0.55, 0.5, 0, 0.4, 0.55, 0.5, 0)
+
+[node name="BankB" type="Polygon2D" parent="Backdrop/FogBack" unique_id=1739500082]
+polygon = PackedVector2Array(-900, 430, -650, 420, -400, 432, -150, 418, 100, 430, 350, 420, 600, 432, 850, 418, 1100, 430, 1350, 420, 1600, 432, 1850, 420, 2050, 428, 2050, 560, -900, 560)
+vertex_colors = PackedColorArray(0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0.1, 0.42, 0.56, 0.52, 0, 0.42, 0.56, 0.52, 0)
+
+[node name="Fence" type="Node2D" parent="Backdrop" unique_id=1739500083]
+editor_description = "Wrought-iron fence behind the floor, with an open gap in the middle behind the platform. Each section is one comb-shaped polygon (9 spear-tipped bars joined by a bottom rail hidden behind the floor) plus a Rail child. White shapes tinted near-black by this node's modulate."
+modulate = Color(0.02, 0.032, 0.032, 1)
+
+[node name="SectionA" type="Polygon2D" parent="Backdrop/Fence" unique_id=1739500084]
+position = Vector2(100, 474)
+polygon = PackedVector2Array(0, 4, 0, -50, 1.5, -57, 3, -50, 3, -4, 20, -4, 20, -50, 21.5, -57, 23, -50, 23, -4, 40, -4, 40, -50, 41.5, -57, 43, -50, 43, -4, 60, -4, 60, -50, 61.5, -57, 63, -50, 63, -4, 80, -4, 80, -50, 81.5, -57, 83, -50, 83, -4, 100, -4, 100, -50, 101.5, -57, 103, -50, 103, -4, 120, -4, 120, -50, 121.5, -57, 123, -50, 123, -4, 140, -4, 140, -50, 141.5, -57, 143, -50, 143, -4, 160, -4, 160, -50, 161.5, -57, 163, -50, 163, 4)
+
+[node name="Rail" type="Polygon2D" parent="Backdrop/Fence/SectionA" unique_id=1739500085]
+polygon = PackedVector2Array(0, -40, 163, -40, 163, -36, 0, -36)
+
+[node name="SectionB" type="Polygon2D" parent="Backdrop/Fence" unique_id=1739500086]
+position = Vector2(278, 474)
+rotation = -0.04
+polygon = PackedVector2Array(0, 4, 0, -50, 1.5, -57, 3, -50, 3, -4, 20, -4, 20, -50, 21.5, -57, 23, -50, 23, -4, 40, -4, 40, -50, 41.5, -57, 43, -50, 43, -4, 60, -4, 60, -50, 61.5, -57, 63, -50, 63, -4, 80, -4, 80, -50, 81.5, -57, 83, -50, 83, -4, 100, -4, 100, -50, 101.5, -57, 103, -50, 103, -4, 120, -4, 120, -50, 121.5, -57, 123, -50, 123, -4, 140, -4, 140, -50, 141.5, -57, 143, -50, 143, -4, 160, -4, 160, -50, 161.5, -57, 163, -50, 163, 4)
+
+[node name="Rail" type="Polygon2D" parent="Backdrop/Fence/SectionB" unique_id=1739500087]
+polygon = PackedVector2Array(0, -40, 163, -40, 163, -36, 0, -36)
+
+[node name="SectionC" type="Polygon2D" parent="Backdrop/Fence" unique_id=1739500088]
+position = Vector2(711, 474)
+rotation = 0.04
+polygon = PackedVector2Array(0, 4, 0, -50, 1.5, -57, 3, -50, 3, -4, 20, -4, 20, -50, 21.5, -57, 23, -50, 23, -4, 40, -4, 40, -50, 41.5, -57, 43, -50, 43, -4, 60, -4, 60, -50, 61.5, -57, 63, -50, 63, -4, 80, -4, 80, -50, 81.5, -57, 83, -50, 83, -4, 100, -4, 100, -50, 101.5, -57, 103, -50, 103, -4, 120, -4, 120, -50, 121.5, -57, 123, -50, 123, -4, 140, -4, 140, -50, 141.5, -57, 143, -50, 143, -4, 160, -4, 160, -50, 161.5, -57, 163, -50, 163, 4)
+
+[node name="Rail" type="Polygon2D" parent="Backdrop/Fence/SectionC" unique_id=1739500089]
+polygon = PackedVector2Array(0, -40, 163, -40, 163, -36, 0, -36)
+
+[node name="SectionD" type="Polygon2D" parent="Backdrop/Fence" unique_id=1739500090]
+position = Vector2(889, 474)
+polygon = PackedVector2Array(0, 4, 0, -50, 1.5, -57, 3, -50, 3, -4, 20, -4, 20, -50, 21.5, -57, 23, -50, 23, -4, 40, -4, 40, -50, 41.5, -57, 43, -50, 43, -4, 60, -4, 60, -50, 61.5, -57, 63, -50, 63, -4, 80, -4, 80, -50, 81.5, -57, 83, -50, 83, -4, 100, -4, 100, -50, 101.5, -57, 103, -50, 103, -4, 120, -4, 120, -50, 121.5, -57, 123, -50, 123, -4, 140, -4, 140, -50, 141.5, -57, 143, -50, 143, -4, 160, -4, 160, -50, 161.5, -57, 163, -50, 163, 4)
+
+[node name="Rail" type="Polygon2D" parent="Backdrop/Fence/SectionD" unique_id=1739500091]
+polygon = PackedVector2Array(0, -40, 163, -40, 163, -36, 0, -36)
+
+[node name="Post1" type="Polygon2D" parent="Backdrop/Fence" unique_id=1739500092]
+position = Vector2(94, 474)
+polygon = PackedVector2Array(-5, 4, -5, -62, -7, -62, -7, -66, 0, -71, 7, -66, 7, -62, 5, -62, 5, 4)
+
+[node name="Post2" type="Polygon2D" parent="Backdrop/Fence" unique_id=1739500093]
+position = Vector2(450, 474)
+polygon = PackedVector2Array(-5, 4, -5, -62, -7, -62, -7, -66, 0, -71, 7, -66, 7, -62, 5, -62, 5, 4)
+
+[node name="Post3" type="Polygon2D" parent="Backdrop/Fence" unique_id=1739500094]
+position = Vector2(702, 474)
+polygon = PackedVector2Array(-5, 4, -5, -62, -7, -62, -7, -66, 0, -71, 7, -66, 7, -62, 5, -62, 5, 4)
+
+[node name="Post4" type="Polygon2D" parent="Backdrop/Fence" unique_id=1739500095]
+position = Vector2(1058, 474)
+polygon = PackedVector2Array(-5, 4, -5, -62, -7, -62, -7, -66, 0, -71, 7, -66, 7, -62, 5, -62, 5, 4)
+
+[node name="Lanterns" type="Node2D" parent="Backdrop" unique_id=1739500096]
+editor_description = "The two warm lights, both off-stage: one hangs from the right tree, one from the lamp post by the mausoleum. FlickerPlayer flickers each Glow."
+
+[node name="TreeLantern" type="Node2D" parent="Backdrop/Lanterns" unique_id=1739500097]
+position = Vector2(1366, 268)
+
+[node name="Chain" type="Line2D" parent="Backdrop/Lanterns/TreeLantern" unique_id=1739500098]
+points = PackedVector2Array(0, -24, 0, -11)
+width = 1.5
+default_color = Color(0.03, 0.04, 0.04, 1)
+
+[node name="Glow" type="Node2D" parent="Backdrop/Lanterns/TreeLantern" unique_id=1739500099]
+
+[node name="HaloOuter" type="Polygon2D" parent="Backdrop/Lanterns/TreeLantern/Glow" unique_id=1739500100]
+scale = Vector2(1.25, 1.25)
+color = Color(1, 0.6, 0.25, 0.06)
+polygon = PackedVector2Array(48, 0, 46.36, 12.42, 41.57, 24, 33.94, 33.94, 24, 41.57, 12.42, 46.36, 0, 48, -12.42, 46.36, -24, 41.57, -33.94, 33.94, -41.57, 24, -46.36, 12.42, -48, 0, -46.36, -12.42, -41.57, -24, -33.94, -33.94, -24, -41.57, -12.42, -46.36, 0, -48, 12.42, -46.36, 24, -41.57, 33.94, -33.94, 41.57, -24, 46.36, -12.42)
+
+[node name="HaloInner" type="Polygon2D" parent="Backdrop/Lanterns/TreeLantern/Glow" unique_id=1739500101]
+scale = Vector2(0.5, 0.5)
+color = Color(1, 0.68, 0.3, 0.13)
+polygon = PackedVector2Array(48, 0, 46.36, 12.42, 41.57, 24, 33.94, 33.94, 24, 41.57, 12.42, 46.36, 0, 48, -12.42, 46.36, -24, 41.57, -33.94, 33.94, -41.57, 24, -46.36, 12.42, -48, 0, -46.36, -12.42, -41.57, -24, -33.94, -33.94, -24, -41.57, -12.42, -46.36, 0, -48, 12.42, -46.36, 24, -41.57, 33.94, -33.94, 41.57, -24, 46.36, -12.42)
+
+[node name="Cap" type="Polygon2D" parent="Backdrop/Lanterns/TreeLantern" unique_id=1739500102]
+color = Color(0.04, 0.05, 0.05, 1)
+polygon = PackedVector2Array(-7, -8, 0, -13, 7, -8)
+
+[node name="Glass" type="Polygon2D" parent="Backdrop/Lanterns/TreeLantern" unique_id=1739500103]
+color = Color(0.95, 0.62, 0.26, 0.9)
+polygon = PackedVector2Array(-5, -8, 5, -8, 5, 6, -5, 6)
+
+[node name="Flame" type="Polygon2D" parent="Backdrop/Lanterns/TreeLantern" unique_id=1739500104]
+color = Color(1, 0.92, 0.68, 1)
+polygon = PackedVector2Array(0, -5, 2, -1, 1.5, 2, 0, 3, -1.5, 2, -2, -1)
+
+[node name="Frame" type="Line2D" parent="Backdrop/Lanterns/TreeLantern" unique_id=1739500105]
+points = PackedVector2Array(-5, -8, 5, -8, 5, 6, -5, 6)
+closed = true
+width = 1.5
+default_color = Color(0.04, 0.05, 0.05, 1)
+
+[node name="Base" type="Polygon2D" parent="Backdrop/Lanterns/TreeLantern" unique_id=1739500106]
+color = Color(0.04, 0.05, 0.05, 1)
+polygon = PackedVector2Array(-6, 6, 6, 6, 4, 10, -4, 10)
+
+[node name="WallLantern" type="Node2D" parent="Backdrop/Lanterns" unique_id=1739500107]
+position = Vector2(-52, 346)
+
+[node name="Chain" type="Line2D" parent="Backdrop/Lanterns/WallLantern" unique_id=1739500108]
+points = PackedVector2Array(0, -22, 0, -11)
+width = 1.5
+default_color = Color(0.03, 0.04, 0.04, 1)
+
+[node name="Glow" type="Node2D" parent="Backdrop/Lanterns/WallLantern" unique_id=1739500109]
+
+[node name="HaloOuter" type="Polygon2D" parent="Backdrop/Lanterns/WallLantern/Glow" unique_id=1739500110]
+scale = Vector2(1.25, 1.25)
+color = Color(1, 0.6, 0.25, 0.06)
+polygon = PackedVector2Array(48, 0, 46.36, 12.42, 41.57, 24, 33.94, 33.94, 24, 41.57, 12.42, 46.36, 0, 48, -12.42, 46.36, -24, 41.57, -33.94, 33.94, -41.57, 24, -46.36, 12.42, -48, 0, -46.36, -12.42, -41.57, -24, -33.94, -33.94, -24, -41.57, -12.42, -46.36, 0, -48, 12.42, -46.36, 24, -41.57, 33.94, -33.94, 41.57, -24, 46.36, -12.42)
+
+[node name="HaloInner" type="Polygon2D" parent="Backdrop/Lanterns/WallLantern/Glow" unique_id=1739500111]
+scale = Vector2(0.5, 0.5)
+color = Color(1, 0.68, 0.3, 0.13)
+polygon = PackedVector2Array(48, 0, 46.36, 12.42, 41.57, 24, 33.94, 33.94, 24, 41.57, 12.42, 46.36, 0, 48, -12.42, 46.36, -24, 41.57, -33.94, 33.94, -41.57, 24, -46.36, 12.42, -48, 0, -46.36, -12.42, -41.57, -24, -33.94, -33.94, -24, -41.57, -12.42, -46.36, 0, -48, 12.42, -46.36, 24, -41.57, 33.94, -33.94, 41.57, -24, 46.36, -12.42)
+
+[node name="Cap" type="Polygon2D" parent="Backdrop/Lanterns/WallLantern" unique_id=1739500112]
+color = Color(0.04, 0.05, 0.05, 1)
+polygon = PackedVector2Array(-7, -8, 0, -13, 7, -8)
+
+[node name="Glass" type="Polygon2D" parent="Backdrop/Lanterns/WallLantern" unique_id=1739500113]
+color = Color(0.95, 0.62, 0.26, 0.9)
+polygon = PackedVector2Array(-5, -8, 5, -8, 5, 6, -5, 6)
+
+[node name="Flame" type="Polygon2D" parent="Backdrop/Lanterns/WallLantern" unique_id=1739500114]
+color = Color(1, 0.92, 0.68, 1)
+polygon = PackedVector2Array(0, -5, 2, -1, 1.5, 2, 0, 3, -1.5, 2, -2, -1)
+
+[node name="Frame" type="Line2D" parent="Backdrop/Lanterns/WallLantern" unique_id=1739500115]
+points = PackedVector2Array(-5, -8, 5, -8, 5, 6, -5, 6)
+closed = true
+width = 1.5
+default_color = Color(0.04, 0.05, 0.05, 1)
+
+[node name="Base" type="Polygon2D" parent="Backdrop/Lanterns/WallLantern" unique_id=1739500116]
+color = Color(0.04, 0.05, 0.05, 1)
+polygon = PackedVector2Array(-6, 6, 6, 6, 4, 10, -4, 10)
+
+[node name="Cliff" type="Polygon2D" parent="Backdrop" unique_id=1739500117]
+editor_description = "Cut-away earth under the floor (the floor's own bottom is y 510). Ragged sides; vertex colours darken it downward and fade it to transparent at y 880 so it sinks into the fog. Purely visual: no collision."
+polygon = PackedVector2Array(80, 506, 1072, 506, 1066, 540, 1074, 580, 1060, 620, 1068, 660, 1052, 700, 1060, 745, 1040, 790, 1046, 840, 1020, 880, 132, 880, 106, 840, 112, 790, 92, 745, 100, 700, 84, 660, 92, 620, 78, 580, 86, 540)
+vertex_colors = PackedColorArray(0.17, 0.13, 0.1, 1, 0.17, 0.13, 0.1, 1, 0.17, 0.13, 0.1, 1, 0.12, 0.095, 0.075, 1, 0.12, 0.095, 0.075, 1, 0.12, 0.095, 0.075, 1, 0.075, 0.06, 0.05, 1, 0.075, 0.06, 0.05, 1, 0.05, 0.045, 0.04, 0.85, 0.035, 0.035, 0.035, 0.5, 0.03, 0.03, 0.03, 0, 0.03, 0.03, 0.03, 0, 0.035, 0.035, 0.035, 0.5, 0.05, 0.045, 0.04, 0.85, 0.075, 0.06, 0.05, 1, 0.075, 0.06, 0.05, 1, 0.12, 0.095, 0.075, 1, 0.12, 0.095, 0.075, 1, 0.12, 0.095, 0.075, 1, 0.17, 0.13, 0.1, 1)
+
+[node name="CliffDetail" type="Node2D" parent="Backdrop" unique_id=1739500118]
+editor_description = "What is buried in the cut-away: soil layers, pebbles, an old coffin, a skull and bones, and roots (two poke out past the ledges)."
+
+[node name="Stratum1" type="Line2D" parent="Backdrop/CliffDetail" unique_id=1739500119]
+points = PackedVector2Array(100, 560, 250, 566, 400, 556, 560, 568, 720, 558, 880, 566, 1050, 558)
+width = 2.0
+default_color = Color(0.22, 0.17, 0.13, 0.5)
+
+[node name="Stratum2" type="Line2D" parent="Backdrop/CliffDetail" unique_id=1739500120]
+points = PackedVector2Array(96, 650, 260, 642, 430, 654, 600, 644, 780, 656, 940, 646, 1056, 652)
+width = 2.0
+default_color = Color(0.06, 0.045, 0.04, 0.6)
+
+[node name="Pebble1" type="Polygon2D" parent="Backdrop/CliffDetail" unique_id=1739500121]
+position = Vector2(180, 600)
+color = Color(0.26, 0.23, 0.2, 1)
+polygon = PackedVector2Array(-6, 0, -4, -4, 2, -5, 6, -1, 3, 3, -3, 3)
+
+[node name="Pebble2" type="Polygon2D" parent="Backdrop/CliffDetail" unique_id=1739500122]
+position = Vector2(640, 590)
+scale = Vector2(0.8, 0.8)
+color = Color(0.26, 0.23, 0.2, 1)
+polygon = PackedVector2Array(-6, 0, -4, -4, 2, -5, 6, -1, 3, 3, -3, 3)
+
+[node name="Pebble3" type="Polygon2D" parent="Backdrop/CliffDetail" unique_id=1739500123]
+position = Vector2(930, 620)
+rotation = 0.6
+color = Color(0.26, 0.23, 0.2, 1)
+polygon = PackedVector2Array(-6, 0, -4, -4, 2, -5, 6, -1, 3, 3, -3, 3)
+
+[node name="Pebble4" type="Polygon2D" parent="Backdrop/CliffDetail" unique_id=1739500124]
+position = Vector2(300, 700)
+scale = Vector2(1.2, 1.2)
+color = Color(0.2, 0.18, 0.16, 1)
+polygon = PackedVector2Array(-6, 0, -4, -4, 2, -5, 6, -1, 3, 3, -3, 3)
+
+[node name="Pebble5" type="Polygon2D" parent="Backdrop/CliffDetail" unique_id=1739500125]
+position = Vector2(860, 720)
+color = Color(0.2, 0.18, 0.16, 1)
+polygon = PackedVector2Array(-6, 0, -4, -4, 2, -5, 6, -1, 3, 3, -3, 3)
+
+[node name="Coffin" type="Polygon2D" parent="Backdrop/CliffDetail" unique_id=1739500126]
+position = Vector2(430, 610)
+rotation = -0.06
+color = Color(0.14, 0.095, 0.07, 1)
+polygon = PackedVector2Array(-64, -6, -46, -16, 58, -10, 64, 0, 58, 10, -46, 16, -64, 6)
+
+[node name="Lid" type="Polygon2D" parent="Backdrop/CliffDetail/Coffin" unique_id=1739500127]
+color = Color(0.18, 0.125, 0.09, 1)
+polygon = PackedVector2Array(-56, -4, -42, -11, 52, -7, 56, 0, 52, 7, -42, 11, -56, 4)
+
+[node name="CrossV" type="Line2D" parent="Backdrop/CliffDetail/Coffin" unique_id=1739500128]
+points = PackedVector2Array(-28, -6, -28, 6)
+width = 2.0
+default_color = Color(0.3, 0.24, 0.16, 1)
+
+[node name="CrossH" type="Line2D" parent="Backdrop/CliffDetail/Coffin" unique_id=1739500129]
+points = PackedVector2Array(-34, -1, -22, -1)
+width = 2.0
+default_color = Color(0.3, 0.24, 0.16, 1)
+
+[node name="Skull" type="Polygon2D" parent="Backdrop/CliffDetail" unique_id=1739500130]
+position = Vector2(760, 690)
+rotation = 0.3
+color = Color(0.4, 0.38, 0.31, 1)
+polygon = PackedVector2Array(-8, 2, -9, -4, -6, -9, 0, -11, 6, -9, 9, -4, 8, 2, 5, 4, 5, 8, -5, 8, -5, 4)
+
+[node name="EyeL" type="Polygon2D" parent="Backdrop/CliffDetail/Skull" unique_id=1739500131]
+color = Color(0.07, 0.05, 0.04, 1)
+polygon = PackedVector2Array(-5, -3, -2, -3, -2, 0, -5, 0)
+
+[node name="EyeR" type="Polygon2D" parent="Backdrop/CliffDetail/Skull" unique_id=1739500132]
+color = Color(0.07, 0.05, 0.04, 1)
+polygon = PackedVector2Array(2, -3, 5, -3, 5, 0, 2, 0)
+
+[node name="Bone1" type="Line2D" parent="Backdrop/CliffDetail" unique_id=1739500133]
+position = Vector2(800, 702)
+rotation = -0.4
+points = PackedVector2Array(-14, 0, 14, 0)
+width = 3.5
+default_color = Color(0.4, 0.38, 0.31, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Bone2" type="Line2D" parent="Backdrop/CliffDetail" unique_id=1739500134]
+position = Vector2(520, 640)
+rotation = 0.5
+points = PackedVector2Array(-10, 0, 10, 0)
+width = 3.0
+default_color = Color(0.36, 0.34, 0.28, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="RootA" type="Line2D" parent="Backdrop/CliffDetail" unique_id=1739500135]
+points = PackedVector2Array(210, 512, 222, 560, 214, 600, 230, 650, 222, 700)
+width = 3.0
+default_color = Color(0.06, 0.045, 0.035, 1)
+joint_mode = 2
+
+[node name="RootB" type="Line2D" parent="Backdrop/CliffDetail" unique_id=1739500136]
+points = PackedVector2Array(980, 512, 970, 555, 984, 610, 972, 660)
+width = 2.5
+default_color = Color(0.06, 0.045, 0.035, 1)
+joint_mode = 2
+
+[node name="RootC" type="Line2D" parent="Backdrop/CliffDetail" unique_id=1739500137]
+points = PackedVector2Array(90, 600, 60, 618, 44, 646, 50, 676, 36, 704)
+width = 2.5
+default_color = Color(0.06, 0.045, 0.035, 1)
+joint_mode = 2
+
+[node name="RootD" type="Line2D" parent="Backdrop/CliffDetail" unique_id=1739500138]
+points = PackedVector2Array(1064, 640, 1092, 660, 1100, 690, 1088, 716)
+width = 2.5
+default_color = Color(0.06, 0.045, 0.035, 1)
+joint_mode = 2
+
+[node name="ValleyFog" type="Polygon2D" parent="Backdrop" unique_id=1739500139]
+editor_description = "Fog filling the valley below the cliff. AmbientPlayer drifts it slowly."
+color = Color(0.32, 0.45, 0.42, 0.12)
+polygon = PackedVector2Array(-900, 730, -600, 712, -300, 728, 0, 710, 300, 724, 600, 708, 900, 724, 1200, 710, 1500, 726, 1800, 712, 2050, 722, 2050, 1000, -900, 1000)
+
+[node name="Abyss" type="Polygon2D" parent="Backdrop" unique_id=1739500140]
+editor_description = "Darkens everything far below the stage so the drop reads as deep."
+polygon = PackedVector2Array(-800, 760, 1952, 760, 1952, 1000, -800, 1000)
+vertex_colors = PackedColorArray(0.008, 0.015, 0.015, 0, 0.008, 0.015, 0.015, 0, 0.008, 0.015, 0.015, 0.88, 0.008, 0.015, 0.015, 0.88)
+
+[node name="AbyssDeep" type="Polygon2D" parent="Backdrop" unique_id=1739500141]
+color = Color(0.008, 0.015, 0.015, 0.88)
+polygon = PackedVector2Array(-800, 1000, 1952, 1000, 1952, 1400, -800, 1400)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1422367672]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints" unique_id=1976270138 groups=["spawn_points"]]
+position = Vector2(400, 400)
+metadata/_edit_lock_ = true
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints" unique_id=995310812 groups=["spawn_points"]]
+position = Vector2(752, 400)
+metadata/_edit_lock_ = true
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints" unique_id=718590199 groups=["spawn_points"]]
+position = Vector2(517.333, 400)
+metadata/_edit_lock_ = true
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints" unique_id=1807918952 groups=["spawn_points"]]
+position = Vector2(634.667, 400)
+metadata/_edit_lock_ = true
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1411964052]
+editor_description = "Solid floor: 1000 x 40 px, top surface at y 470. Scaled 50x sideways, so child x offsets -10..10 = full width; y offsets are real pixels."
+position = Vector2(576, 490)
+scale = Vector2(50, 1)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1010247099]
+shape = SubResource("RectangleShape2D_flr40")
+
+[node name="ColorRect" type="ColorRect" parent="Floor" unique_id=776429347]
+offset_left = -10.0
+offset_top = -20.0
+offset_right = 10.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.2, 0.155, 0.12, 1)
+
+[node name="Shade" type="ColorRect" parent="Floor" unique_id=1739200076]
+offset_left = -10.0
+offset_top = 14.0
+offset_right = 10.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.12, 0.09, 0.07, 1)
+
+[node name="LipShadow" type="ColorRect" parent="Floor" unique_id=1739200077]
+offset_left = -10.0
+offset_top = -13.0
+offset_right = 10.0
+offset_bottom = -11.0
+mouse_filter = 2
+color = Color(0.16, 0.2, 0.13, 1)
+
+[node name="Lip" type="ColorRect" parent="Floor" unique_id=1739200078]
+offset_left = -10.0
+offset_top = -20.0
+offset_right = 10.0
+offset_bottom = -13.0
+mouse_filter = 2
+color = Color(0.44, 0.56, 0.38, 1)
+
+[node name="LipHighlight" type="ColorRect" parent="Floor" unique_id=1739500142]
+offset_left = -10.0
+offset_top = -20.0
+offset_right = 10.0
+offset_bottom = -18.0
+mouse_filter = 2
+color = Color(0.6, 0.72, 0.5, 1)
+
+[node name="Detail" type="Node2D" parent="Floor" unique_id=1739500143]
+editor_description = "Grass tufts in the turf, pebbles, roots and a bone in the soil, dark crumbly ends. scale x 0.02 cancels Floor's 50x stretch, so children here use real pixels (x -500..500, y -20..20). Nothing here goes above y -20, so the visible top edge stays at y 470."
+scale = Vector2(0.02, 1)
+
+[node name="GrassBlades" type="Line2D" parent="Floor/Detail" unique_id=1739500144]
+points = PackedVector2Array(-500, -13, -436, -13, -434, -17, -432, -13, -430, -18, -428, -13, -426, -16, -424, -13, -306, -13, -304, -16, -302, -13, -300, -18, -298, -13, -296, -17, -294, -13, -166, -13, -164, -17, -162, -13, -160, -18, -158, -13, -156, -16, -154, -13, -36, -13, -34, -16, -32, -13, -30, -18, -28, -13, -26, -17, -24, -13, 104, -13, 106, -17, 108, -13, 110, -18, 112, -13, 114, -16, 116, -13, 234, -13, 236, -16, 238, -13, 240, -18, 242, -13, 244, -17, 246, -13, 354, -13, 356, -17, 358, -13, 360, -18, 362, -13, 364, -16, 366, -13, 444, -13, 446, -16, 448, -13, 450, -18, 452, -13, 454, -17, 456, -13, 500, -13)
+width = 1.5
+default_color = Color(0.22, 0.3, 0.18, 1)
+
+[node name="Pebble1" type="Polygon2D" parent="Floor/Detail" unique_id=1739500145]
+position = Vector2(-380, 2)
+color = Color(0.3, 0.26, 0.22, 1)
+polygon = PackedVector2Array(-5, 0, -3, -3, 2, -4, 5, -1, 3, 2, -3, 2)
+
+[node name="Pebble2" type="Polygon2D" parent="Floor/Detail" unique_id=1739500146]
+position = Vector2(-120, 8)
+color = Color(0.3, 0.26, 0.22, 1)
+polygon = PackedVector2Array(-5, 0, -3, -3, 2, -4, 5, -1, 3, 2, -3, 2)
+
+[node name="Pebble3" type="Polygon2D" parent="Floor/Detail" unique_id=1739500147]
+position = Vector2(70, 0)
+color = Color(0.26, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-5, 0, -3, -3, 2, -4, 5, -1, 3, 2, -3, 2)
+
+[node name="Pebble4" type="Polygon2D" parent="Floor/Detail" unique_id=1739500148]
+position = Vector2(300, 6)
+color = Color(0.3, 0.26, 0.22, 1)
+polygon = PackedVector2Array(-5, 0, -3, -3, 2, -4, 5, -1, 3, 2, -3, 2)
+
+[node name="Pebble5" type="Polygon2D" parent="Floor/Detail" unique_id=1739500149]
+position = Vector2(420, -4)
+color = Color(0.26, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-5, 0, -3, -3, 2, -4, 5, -1, 3, 2, -3, 2)
+
+[node name="RootA" type="Line2D" parent="Floor/Detail" unique_id=1739500150]
+points = PackedVector2Array(-250, -11, -244, -4, -250, 3, -242, 10)
+width = 1.5
+default_color = Color(0.1, 0.075, 0.06, 1)
+
+[node name="RootB" type="Line2D" parent="Floor/Detail" unique_id=1739500151]
+points = PackedVector2Array(180, -11, 186, -3, 181, 5)
+width = 1.5
+default_color = Color(0.1, 0.075, 0.06, 1)
+
+[node name="Bone" type="Line2D" parent="Floor/Detail" unique_id=1739500152]
+points = PackedVector2Array(-60, 6, -44, 2)
+width = 3.0
+default_color = Color(0.36, 0.34, 0.28, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="EdgeL" type="ColorRect" parent="Floor/Detail" unique_id=1739500153]
+offset_left = -500.0
+offset_top = -11.0
+offset_right = -497.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.1, 0.08, 0.06, 1)
+
+[node name="EdgeR" type="ColorRect" parent="Floor/Detail" unique_id=1739500154]
+offset_left = 497.0
+offset_top = -11.0
+offset_right = 500.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.1, 0.08, 0.06, 1)
+
+[node name="PlatformTop" type="StaticBody2D" parent="." unique_id=2050407881]
+editor_description = "One-way platform, 200 x 20 px, top at y 340 (130 above the floor), x 476..676. one-way; drop-through checks the CollisionShape2D. Scaled 10x sideways, so child x offsets -10..10 = full width; Detail cancels the stretch."
+position = Vector2(576, 350)
+scale = Vector2(10, 1)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformTop" unique_id=577797]
+shape = SubResource("RectangleShape2D_jyk7v")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="PlatformTop" unique_id=988467098]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.27, 0.21, 0.17, 1)
+
+[node name="Detail" type="Node2D" parent="PlatformTop" unique_id=1739500155]
+editor_description = "Weathered plank details: wood grain, seams, iron bands with rivets, and moss dripping a few px below the underside (decoration only). scale x 0.1 cancels the platform's 10x stretch, so children use real pixels (x -100..100, y -10..10)."
+scale = Vector2(0.1, 1)
+
+[node name="Underside" type="ColorRect" parent="PlatformTop/Detail" unique_id=1739500156]
+offset_left = -100.0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.16, 0.12, 0.095, 1)
+
+[node name="MossShadow" type="ColorRect" parent="PlatformTop/Detail" unique_id=1739500157]
+offset_left = -100.0
+offset_top = -6.0
+offset_right = 100.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0.2, 0.24, 0.15, 1)
+
+[node name="Grain1" type="Line2D" parent="PlatformTop/Detail" unique_id=1739500158]
+points = PackedVector2Array(-98, -1, -64, -1, -58, 1, -40, 1)
+width = 1.0
+default_color = Color(0.21, 0.16, 0.125, 1)
+
+[node name="Grain2" type="Line2D" parent="PlatformTop/Detail" unique_id=1739500159]
+points = PackedVector2Array(-10, -1, 20, -1, 26, 1, 74, 1)
+width = 1.0
+default_color = Color(0.21, 0.16, 0.125, 1)
+
+[node name="Seam1" type="ColorRect" parent="PlatformTop/Detail" unique_id=1739500160]
+offset_left = -36.0
+offset_top = -4.0
+offset_right = -34.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="Seam2" type="ColorRect" parent="PlatformTop/Detail" unique_id=1739500161]
+offset_left = 34.0
+offset_top = -4.0
+offset_right = 36.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="BandL" type="ColorRect" parent="PlatformTop/Detail" unique_id=1739500162]
+offset_left = -86.0
+offset_top = -6.0
+offset_right = -80.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.12, 1)
+
+[node name="BandR" type="ColorRect" parent="PlatformTop/Detail" unique_id=1739500163]
+offset_left = 80.0
+offset_top = -6.0
+offset_right = 86.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.12, 1)
+
+[node name="RivetL" type="ColorRect" parent="PlatformTop/Detail" unique_id=1739500164]
+offset_left = -84.0
+offset_top = 1.0
+offset_right = -82.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.42, 0.44, 0.42, 1)
+
+[node name="RivetR" type="ColorRect" parent="PlatformTop/Detail" unique_id=1739500165]
+offset_left = 82.0
+offset_top = 1.0
+offset_right = 84.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.42, 0.44, 0.42, 1)
+
+[node name="Drip1" type="Polygon2D" parent="PlatformTop/Detail" unique_id=1739500166]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(-62, 9, -46, 9, -49, 13, -52, 17, -55, 13, -58, 15)
+
+[node name="Drip2" type="Polygon2D" parent="PlatformTop/Detail" unique_id=1739500167]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(20, 9, 34, 9, 31, 14, 27, 12, 24, 16)
+
+[node name="Drip3" type="Polygon2D" parent="PlatformTop/Detail" unique_id=1739500168]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(66, 9, 74, 9, 71, 13, 68, 15)
+
+[node name="Edge" type="ColorRect" parent="PlatformTop" unique_id=1739200087]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = -6.0
+mouse_filter = 2
+color = Color(0.62, 0.7, 0.54, 1)
+
+[node name="PlatformLeft" type="StaticBody2D" parent="." unique_id=1024778351]
+editor_description = "One-way platform, 200 x 20 px, top at y 340 (130 above the floor), x 476..676. one-way; drop-through checks the CollisionShape2D. Scaled 10x sideways, so child x offsets -10..10 = full width; Detail cancels the stretch."
+position = Vector2(288, 220)
+scale = Vector2(8, 1)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformLeft" unique_id=1753442301]
+shape = SubResource("RectangleShape2D_jyk7v")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="PlatformLeft" unique_id=1914685911]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.27, 0.21, 0.17, 1)
+
+[node name="Detail" type="Node2D" parent="PlatformLeft" unique_id=708061447]
+editor_description = "Weathered plank details: wood grain, seams, iron bands with rivets, and moss dripping a few px below the underside (decoration only). scale x 0.1 cancels the platform's 10x stretch, so children use real pixels (x -100..100, y -10..10)."
+scale = Vector2(0.1, 1)
+
+[node name="Underside" type="ColorRect" parent="PlatformLeft/Detail" unique_id=1456670577]
+offset_left = -100.0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.16, 0.12, 0.095, 1)
+
+[node name="MossShadow" type="ColorRect" parent="PlatformLeft/Detail" unique_id=959571774]
+offset_left = -100.0
+offset_top = -6.0
+offset_right = 100.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0.2, 0.24, 0.15, 1)
+
+[node name="Grain1" type="Line2D" parent="PlatformLeft/Detail" unique_id=373754494]
+points = PackedVector2Array(-98, -1, -64, -1, -58, 1, -40, 1)
+width = 1.0
+default_color = Color(0.21, 0.16, 0.125, 1)
+
+[node name="Grain2" type="Line2D" parent="PlatformLeft/Detail" unique_id=109604424]
+points = PackedVector2Array(-10, -1, 20, -1, 26, 1, 74, 1)
+width = 1.0
+default_color = Color(0.21, 0.16, 0.125, 1)
+
+[node name="Seam1" type="ColorRect" parent="PlatformLeft/Detail" unique_id=435227957]
+offset_left = -36.0
+offset_top = -4.0
+offset_right = -34.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="Seam2" type="ColorRect" parent="PlatformLeft/Detail" unique_id=505132001]
+offset_left = 34.0
+offset_top = -4.0
+offset_right = 36.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="BandL" type="ColorRect" parent="PlatformLeft/Detail" unique_id=1597992148]
+offset_left = -86.0
+offset_top = -6.0
+offset_right = -80.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.12, 1)
+
+[node name="BandR" type="ColorRect" parent="PlatformLeft/Detail" unique_id=300274835]
+offset_left = 80.0
+offset_top = -6.0
+offset_right = 86.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.12, 1)
+
+[node name="RivetL" type="ColorRect" parent="PlatformLeft/Detail" unique_id=1684433168]
+offset_left = -84.0
+offset_top = 1.0
+offset_right = -82.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.42, 0.44, 0.42, 1)
+
+[node name="RivetR" type="ColorRect" parent="PlatformLeft/Detail" unique_id=513596062]
+offset_left = 82.0
+offset_top = 1.0
+offset_right = 84.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.42, 0.44, 0.42, 1)
+
+[node name="Drip1" type="Polygon2D" parent="PlatformLeft/Detail" unique_id=1443787803]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(-62, 9, -46, 9, -49, 13, -52, 17, -55, 13, -58, 15)
+
+[node name="Drip2" type="Polygon2D" parent="PlatformLeft/Detail" unique_id=835746971]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(20, 9, 34, 9, 31, 14, 27, 12, 24, 16)
+
+[node name="Drip3" type="Polygon2D" parent="PlatformLeft/Detail" unique_id=1620092353]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(66, 9, 74, 9, 71, 13, 68, 15)
+
+[node name="Edge" type="ColorRect" parent="PlatformLeft" unique_id=1539874916]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = -6.0
+mouse_filter = 2
+color = Color(0.62, 0.7, 0.54, 1)
+
+[node name="PlatformRight" type="StaticBody2D" parent="." unique_id=1074927526]
+editor_description = "One-way platform, 200 x 20 px, top at y 340 (130 above the floor), x 476..676. one-way; drop-through checks the CollisionShape2D. Scaled 10x sideways, so child x offsets -10..10 = full width; Detail cancels the stretch."
+position = Vector2(864, 220)
+scale = Vector2(8, 1)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformRight" unique_id=82109518]
+shape = SubResource("RectangleShape2D_jyk7v")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="PlatformRight" unique_id=907862929]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.27, 0.21, 0.17, 1)
+
+[node name="Detail" type="Node2D" parent="PlatformRight" unique_id=789145449]
+editor_description = "Weathered plank details: wood grain, seams, iron bands with rivets, and moss dripping a few px below the underside (decoration only). scale x 0.1 cancels the platform's 10x stretch, so children use real pixels (x -100..100, y -10..10)."
+scale = Vector2(0.1, 1)
+
+[node name="Underside" type="ColorRect" parent="PlatformRight/Detail" unique_id=412531097]
+offset_left = -100.0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.16, 0.12, 0.095, 1)
+
+[node name="MossShadow" type="ColorRect" parent="PlatformRight/Detail" unique_id=27337955]
+offset_left = -100.0
+offset_top = -6.0
+offset_right = 100.0
+offset_bottom = -4.0
+mouse_filter = 2
+color = Color(0.2, 0.24, 0.15, 1)
+
+[node name="Grain1" type="Line2D" parent="PlatformRight/Detail" unique_id=1156983182]
+points = PackedVector2Array(-98, -1, -64, -1, -58, 1, -40, 1)
+width = 1.0
+default_color = Color(0.21, 0.16, 0.125, 1)
+
+[node name="Grain2" type="Line2D" parent="PlatformRight/Detail" unique_id=72533071]
+points = PackedVector2Array(-10, -1, 20, -1, 26, 1, 74, 1)
+width = 1.0
+default_color = Color(0.21, 0.16, 0.125, 1)
+
+[node name="Seam1" type="ColorRect" parent="PlatformRight/Detail" unique_id=1797480942]
+offset_left = -36.0
+offset_top = -4.0
+offset_right = -34.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="Seam2" type="ColorRect" parent="PlatformRight/Detail" unique_id=145028951]
+offset_left = 34.0
+offset_top = -4.0
+offset_right = 36.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.13, 0.095, 0.075, 1)
+
+[node name="BandL" type="ColorRect" parent="PlatformRight/Detail" unique_id=1731787106]
+offset_left = -86.0
+offset_top = -6.0
+offset_right = -80.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.12, 1)
+
+[node name="BandR" type="ColorRect" parent="PlatformRight/Detail" unique_id=1322578503]
+offset_left = 80.0
+offset_top = -6.0
+offset_right = 86.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.11, 0.12, 0.12, 1)
+
+[node name="RivetL" type="ColorRect" parent="PlatformRight/Detail" unique_id=1904178264]
+offset_left = -84.0
+offset_top = 1.0
+offset_right = -82.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.42, 0.44, 0.42, 1)
+
+[node name="RivetR" type="ColorRect" parent="PlatformRight/Detail" unique_id=890400760]
+offset_left = 82.0
+offset_top = 1.0
+offset_right = 84.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.42, 0.44, 0.42, 1)
+
+[node name="Drip1" type="Polygon2D" parent="PlatformRight/Detail" unique_id=134808168]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(-62, 9, -46, 9, -49, 13, -52, 17, -55, 13, -58, 15)
+
+[node name="Drip2" type="Polygon2D" parent="PlatformRight/Detail" unique_id=1031547411]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(20, 9, 34, 9, 31, 14, 27, 12, 24, 16)
+
+[node name="Drip3" type="Polygon2D" parent="PlatformRight/Detail" unique_id=590712648]
+color = Color(0.32, 0.42, 0.26, 1)
+polygon = PackedVector2Array(66, 9, 74, 9, 71, 13, 68, 15)
+
+[node name="Edge" type="ColorRect" parent="PlatformRight" unique_id=1529807442]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = -6.0
+mouse_filter = 2
+color = Color(0.62, 0.7, 0.54, 1)
+
+[node name="TombstoneLeft" type="StaticBody2D" parent="." unique_id=167821916]
+editor_description = "Solid tombstone, 50 x 70 px, centre (300, 435): top y 400, bottom y 470 (flush with the floor), x 275..325. Mirrors TombstoneRight around x 576. Has its own RectangleShape2D (same size as the right one on purpose). The art fills the rectangle; only the top corners are rounded by a few px."
+position = Vector2(300, 435)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TombstoneLeft" unique_id=728233735]
+shape = SubResource("RectangleShape2D_tombL")
+
+[node name="Stone" type="Polygon2D" parent="TombstoneLeft" unique_id=1739500169]
+color = Color(0.29, 0.31, 0.31, 1)
+polygon = PackedVector2Array(-25, 35, -25, -26, -23, -31, -19, -35, 19, -35, 23, -31, 25, -26, 25, 35)
+
+[node name="Panel" type="Polygon2D" parent="TombstoneLeft" unique_id=1739500170]
+color = Color(0.33, 0.355, 0.35, 1)
+polygon = PackedVector2Array(-18, 26, -18, -19, -14, -24, 14, -24, 18, -19, 18, 26)
+
+[node name="Base" type="ColorRect" parent="TombstoneLeft" unique_id=1739500171]
+offset_left = -25.0
+offset_top = 27.0
+offset_right = 25.0
+offset_bottom = 35.0
+mouse_filter = 2
+color = Color(0.2, 0.215, 0.215, 1)
+
+[node name="Cap" type="Polygon2D" parent="TombstoneLeft" unique_id=1739500172]
+color = Color(0.68, 0.72, 0.66, 1)
+polygon = PackedVector2Array(-25, -26, -23, -31, -19, -35, 19, -35, 23, -31, 25, -26, 25, -23, -25, -23)
+
+[node name="Moss" type="Polygon2D" parent="TombstoneLeft" unique_id=1739500173]
+color = Color(0.4, 0.52, 0.32, 1)
+polygon = PackedVector2Array(-25, -23, -25, -26, -23, -31, -19, -35, -5, -35, -3, -32, -7, -28, -11, -23, -14, -18, -18, -21, -22, -17, -25, -19)
+
+[node name="CrossV" type="Line2D" parent="TombstoneLeft" unique_id=1739500174]
+points = PackedVector2Array(0, -15, 0, 12)
+width = 3.0
+default_color = Color(0.17, 0.185, 0.185, 1)
+
+[node name="CrossH" type="Line2D" parent="TombstoneLeft" unique_id=1739500175]
+points = PackedVector2Array(-8, -7, 8, -7)
+width = 3.0
+default_color = Color(0.17, 0.185, 0.185, 1)
+
+[node name="Text1" type="Line2D" parent="TombstoneLeft" unique_id=1739500176]
+points = PackedVector2Array(-10, 18, 10, 18)
+width = 1.5
+default_color = Color(0.22, 0.24, 0.24, 1)
+
+[node name="Text2" type="Line2D" parent="TombstoneLeft" unique_id=1739500177]
+points = PackedVector2Array(-6, 22, 6, 22)
+width = 1.5
+default_color = Color(0.22, 0.24, 0.24, 1)
+
+[node name="Crack" type="Line2D" parent="TombstoneLeft" unique_id=1739500178]
+points = PackedVector2Array(16, -23, 12, -15, 16, -8, 12, 0)
+width = 1.2
+default_color = Color(0.16, 0.17, 0.17, 1)
+
+[node name="TombstoneRight" type="StaticBody2D" parent="." unique_id=2142282603]
+editor_description = "Solid tombstone, 50 x 70 px, centre (852, 435): top y 400, bottom y 470 (flush with the floor), x 827..877. Mirrors TombstoneLeft around x 576. Has its own RectangleShape2D (same size as the left one on purpose). The art fills the rectangle; only the top corners are rounded by a few px."
+position = Vector2(852, 435)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TombstoneRight" unique_id=435809083]
+shape = SubResource("RectangleShape2D_tombR")
+
+[node name="Stone" type="Polygon2D" parent="TombstoneRight" unique_id=1739500179]
+color = Color(0.29, 0.31, 0.31, 1)
+polygon = PackedVector2Array(-25, 35, -25, -26, -23, -31, -19, -35, 19, -35, 23, -31, 25, -26, 25, 35)
+
+[node name="Panel" type="Polygon2D" parent="TombstoneRight" unique_id=1739500180]
+color = Color(0.33, 0.355, 0.35, 1)
+polygon = PackedVector2Array(-18, 26, -18, -19, -14, -24, 14, -24, 18, -19, 18, 26)
+
+[node name="Base" type="ColorRect" parent="TombstoneRight" unique_id=1739500181]
+offset_left = -25.0
+offset_top = 27.0
+offset_right = 25.0
+offset_bottom = 35.0
+mouse_filter = 2
+color = Color(0.2, 0.215, 0.215, 1)
+
+[node name="Cap" type="Polygon2D" parent="TombstoneRight" unique_id=1739500182]
+color = Color(0.68, 0.72, 0.66, 1)
+polygon = PackedVector2Array(-25, -26, -23, -31, -19, -35, 19, -35, 23, -31, 25, -26, 25, -23, -25, -23)
+
+[node name="Moss" type="Polygon2D" parent="TombstoneRight" unique_id=1739500183]
+color = Color(0.4, 0.52, 0.32, 1)
+polygon = PackedVector2Array(25, -23, 25, -26, 23, -31, 19, -35, 5, -35, 3, -32, 7, -28, 11, -23, 14, -18, 18, -21, 22, -17, 25, -19)
+
+[node name="Ring" type="Line2D" parent="TombstoneRight" unique_id=1739500184]
+points = PackedVector2Array(7, -6, 4.95, -1.05, 0, 1, -4.95, -1.05, -7, -6, -4.95, -10.95, 0, -13, 4.95, -10.95)
+closed = true
+width = 2.0
+default_color = Color(0.17, 0.185, 0.185, 1)
+
+[node name="CrossV" type="Line2D" parent="TombstoneRight" unique_id=1739500185]
+points = PackedVector2Array(0, -17, 0, 12)
+width = 3.0
+default_color = Color(0.17, 0.185, 0.185, 1)
+
+[node name="CrossH" type="Line2D" parent="TombstoneRight" unique_id=1739500186]
+points = PackedVector2Array(-10, -6, 10, -6)
+width = 3.0
+default_color = Color(0.17, 0.185, 0.185, 1)
+
+[node name="Text1" type="Line2D" parent="TombstoneRight" unique_id=1739500187]
+points = PackedVector2Array(-10, 18, 10, 18)
+width = 1.5
+default_color = Color(0.22, 0.24, 0.24, 1)
+
+[node name="Text2" type="Line2D" parent="TombstoneRight" unique_id=1739500188]
+points = PackedVector2Array(-6, 22, 6, 22)
+width = 1.5
+default_color = Color(0.22, 0.24, 0.24, 1)
+
+[node name="Crack" type="Line2D" parent="TombstoneRight" unique_id=1739500189]
+points = PackedVector2Array(-16, -23, -12, -15, -16, -8, -12, 0)
+width = 1.2
+default_color = Color(0.16, 0.17, 0.17, 1)
+
+[node name="FrontMist" type="Polygon2D" parent="." unique_id=1739500190]
+editor_description = "Low ground fog drawn in front of the floor (z_index 1). Its top starts at y 478, just under the grass lip, so the floor's top edge and anyone standing on it stay clear. AmbientPlayer drifts it sideways. Visual only."
+z_index = 1
+polygon = PackedVector2Array(-900, 482, -650, 478, -400, 486, -150, 478, 100, 486, 350, 478, 600, 486, 850, 478, 1100, 486, 1350, 478, 1600, 486, 1850, 478, 2050, 484, 2050, 600, -900, 600)
+vertex_colors = PackedColorArray(0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0.13, 0.5, 0.65, 0.6, 0, 0.5, 0.65, 0.6, 0)
+
+[node name="BlastZone" type="Area2D" parent="." unique_id=2004494299]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("2_n5wds")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlastZone" unique_id=1035983963]
+position = Vector2(576, -150)
+shape = SubResource("RectangleShape2D_20vcf")
+metadata/_edit_lock_ = true
+
+[node name="AmbientPlayer" type="AnimationPlayer" parent="." unique_id=1739500191]
+editor_description = "Slow 40 s loop: crows fly across, clouds and fog drift, the mausoleum door glow pulses. Visual only."
+libraries/ = SubResource("AnimationLibrary_drift")
+autoplay = &"drift"
+
+[node name="FlickerPlayer" type="AnimationPlayer" parent="." unique_id=1739500192]
+editor_description = "Fast 1.8 s loop: lantern and chapel-window flicker, crow wing flaps. Visual only."
+libraries/ = SubResource("AnimationLibrary_flicker")
+autoplay = &"flicker"
