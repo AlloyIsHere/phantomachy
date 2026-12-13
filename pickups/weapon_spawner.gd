@@ -9,6 +9,7 @@ const CRATE_SCENE = preload("res://pickups/weapon_crate.tscn")
 @export var spawn_x_min: float = 150.0
 @export var spawn_x_max: float = 1000.0
 @export var spawn_y: float = -40.0
+@export var crate_fall_out_y: float = 800.0
 
 var countdown: float = 0.0
 
@@ -24,5 +25,6 @@ func _process(delta: float) -> void:
 		return
 	var crate: WeaponCrate = CRATE_SCENE.instantiate()
 	crate.weapon_data = pool.pick_random()
+	crate.fall_out_y = crate_fall_out_y
 	crate.position = get_parent().to_local(Vector2(randf_range(spawn_x_min, spawn_x_max), spawn_y))
 	get_parent().add_child(crate)

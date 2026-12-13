@@ -23,8 +23,6 @@ script = ExtResource("3_yy8sh")
 [node name="WeaponSpawner" type="Node2D" parent="." unique_id=1363912228]
 script = ExtResource("8_buguj")
 pool = Array[ExtResource("9_vlpef")]([ExtResource("10_oxb4b"), ExtResource("11_kadb8"), ExtResource("12_vo2ba"), ExtResource("13_tbxpw")])
-spawn_x_min = 250.0
-spawn_x_max = 900.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=992570413]
 script = ExtResource("9_0vj5g")
