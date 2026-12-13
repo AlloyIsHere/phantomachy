@@ -11,7 +11,10 @@ var stage: Stage
 func _ready() -> void:
 	Game.match_started = false
 	var stage_scene := load(Game.stage_path) as PackedScene
-	assert(stage_scene != null, "No stage found at %s. Check Game.stage_path." % Game.stage_path)
+	if stage_scene == null:
+		push_error("Couldn't load stage %s, using %s instead." % [Game.stage_path, Game.STAGES[0]["path"]])
+		Game.stage_path = Game.STAGES[0]["path"]
+		stage_scene = load(Game.stage_path) as PackedScene
 	stage = stage_scene.instantiate() as Stage
 	assert(stage != null, "The root of %s doesn't have stage.gd attached." % Game.stage_path)
 	add_child(stage)
@@ -128,7 +131,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_tree().paused = false
 			Engine.time_scale = 1.0
 			Game.match_started = false  # so the blast zone doesn't count the teardown as KOs
-			get_tree().reload_current_scene()
+			Game.rematch()
 		KEY_F8:
 			$Camera2D.shake(0.6)
 			print("[DEV] F8: screen shake 0.6")
