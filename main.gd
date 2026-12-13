@@ -10,8 +10,12 @@ var stage: Stage
 
 func _ready() -> void:
 	Game.match_started = false
-	stage = get_tree().get_first_node_in_group("stage") as Stage
-	assert(stage != null, "No stage found. Does the stage's root node have stage.gd attached?")
+	var stage_scene := load(Game.stage_path) as PackedScene
+	assert(stage_scene != null, "No stage found at %s. Check Game.stage_path." % Game.stage_path)
+	stage = stage_scene.instantiate() as Stage
+	assert(stage != null, "The root of %s doesn't have stage.gd attached." % Game.stage_path)
+	add_child(stage)
+	move_child(stage, 0)
 	apply_stage()
 	if Game.setup.is_empty():
 		Game.setup = [

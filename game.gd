@@ -24,6 +24,7 @@ var stocks := 3
 var match_started := false
 var last_freeze_time: float = -10.0
 var shake_index := 2
+var stage_path := "res://scenes/stages/colosseum.tscn"
 
 
 func screen_shake() -> float:
