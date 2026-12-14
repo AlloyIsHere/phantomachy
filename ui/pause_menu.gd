@@ -75,7 +75,7 @@ func confirm() -> void:
 	Engine.time_scale = 1.0
 	Game.match_started = false
 	if choice == 1:
-		get_tree().reload_current_scene()
+		Game.rematch()
 	else:
 		get_tree().change_scene_to_file("res://ui/character_select.tscn")
 

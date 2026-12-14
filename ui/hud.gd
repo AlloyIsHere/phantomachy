@@ -250,7 +250,7 @@ func update_results_highlight() -> void:
 
 func confirm_results() -> void:
 	if results_choice == 0:
-		get_tree().reload_current_scene()
+		Game.rematch()
 	else:
 		get_tree().change_scene_to_file("res://ui/character_select.tscn")
 

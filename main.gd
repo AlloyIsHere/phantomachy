@@ -10,8 +10,16 @@ var stage: Stage
 
 func _ready() -> void:
 	Game.match_started = false
-	stage = get_tree().get_first_node_in_group("stage") as Stage
-	assert(stage != null, "No stage found. Does the stage's root node have stage.gd attached?")
+	var stage_scene := load(Game.stage_path) as PackedScene
+	if stage_scene == null:
+		push_error("Couldn't load stage %s, using %s instead." % [Game.stage_path, Game.STAGES[0]["path"]])
+		Game.stage_path = Game.STAGES[0]["path"]
+		stage_scene = load(Game.stage_path) as PackedScene
+	stage = stage_scene.instantiate() as Stage
+	assert(stage != null, "The root of %s doesn't have stage.gd attached." % Game.stage_path)
+	add_child(stage)
+	move_child(stage, 0)
+	apply_stage()
 	if Game.setup.is_empty():
 		Game.setup = [
 			{"player_number": 1, "fighter": Game.FIGHTERS[0]},
@@ -22,12 +30,21 @@ func _ready() -> void:
 		p.player_number = entry["player_number"]
 		p.fighter = entry["fighter"]
 		p.stocks = Game.stocks
+		p.stage_center_x = stage.center_x
 		add_child(p)
 		p.eliminated.connect(_on_player_eliminated)
 		players.append(p)
 	$HUD.setup(players)
 	$HUD.run_countdown(players.size(), stage.stage_name)
 	add_child(PAUSE_MENU.new())
+
+
+func apply_stage() -> void:
+	$Camera2D.bounds = stage.camera_bounds
+	$WeaponSpawner.spawn_x_min = stage.crate_spawn_x_min
+	$WeaponSpawner.spawn_x_max = stage.crate_spawn_x_max
+	$WeaponSpawner.spawn_y = stage.crate_spawn_y
+	$WeaponSpawner.crate_fall_out_y = stage.crate_fall_out_y
 
 
 func _on_player_eliminated(_player) -> void:
@@ -114,7 +131,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_tree().paused = false
 			Engine.time_scale = 1.0
 			Game.match_started = false  # so the blast zone doesn't count the teardown as KOs
-			get_tree().reload_current_scene()
+			Game.rematch()
 		KEY_F8:
 			$Camera2D.shake(0.6)
 			print("[DEV] F8: screen shake 0.6")

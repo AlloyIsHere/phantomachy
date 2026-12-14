@@ -330,7 +330,7 @@ func is_invulnerable() -> bool:
 func get_spawn_position() -> Vector2:
 	var points := get_tree().get_nodes_in_group("spawn_points")
 	if points.is_empty():
-		return Vector2(576, 100) 
+		return Vector2(stage_center_x, 100) 
 	return points[(player_number - 1) % points.size()].global_position
 
 

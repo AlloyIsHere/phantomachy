@@ -16,6 +16,13 @@ const FIGHTERS := [
 	preload("res://fighters/snare.tres"), 
 ]
 
+const STAGES := [
+	{"name": "Colosseum", "path": "res://scenes/stages/colosseum.tscn"}, 
+	{"name": "Altar", "path": "res://scenes/stages/altar.tscn"},
+	{"name": "Graveyard", "path": "res://scenes/stages/graveyard.tscn"},
+	{"name": "Manor", "path": "res://scenes/stages/manor.tscn"},
+	{"name": "Bell Tower", "path": "res://scenes/stages/bell_tower.tscn"},
+]
 const SHAKE_LEVELS := [0.0, 0.5, 1.0, 1.5]
 const SHAKE_NAMES := ["Off", "Low", "Normal", "Strong"]
 
@@ -24,10 +31,21 @@ var stocks := 3
 var match_started := false
 var last_freeze_time: float = -10.0
 var shake_index := 2
-
+var stage_path := "res://scenes/stages/colosseum.tscn"
+var stage_was_random := false
 
 func screen_shake() -> float:
 	return SHAKE_LEVELS[shake_index]
+
+
+func random_stage() -> Dictionary:
+	return STAGES.pick_random()
+
+
+func rematch() -> void:
+	if stage_was_random:
+		stage_path = random_stage()["path"]
+	get_tree().reload_current_scene()
 
 
 const SETTINGS_PATH := "user://settings.cfg"

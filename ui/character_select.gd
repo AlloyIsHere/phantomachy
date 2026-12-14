@@ -114,7 +114,7 @@ func start_match() -> void:
 	for i in 4:
 		if joined[i]:
 			Game.setup.append({"player_number": i + 1, "fighter": Game.FIGHTERS[choice[i]]})
-	get_tree().change_scene_to_file("res://scenes/stages/main.tscn")
+	get_tree().change_scene_to_file("res://ui/stage_vote.tscn")
 
 
 func refresh() -> void:
