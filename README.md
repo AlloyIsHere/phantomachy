@@ -76,7 +76,7 @@ Rush was a sacrificial runner (Maze Runners reference) who was supposed to be sa
 Flint was a house knight who drowned in the flooded cellar, abandoned by his master.
 
 ## Play it
-**Web (itch.io):** [coming soon!]
+**Web (itch.io):** LINK(https://4lloy.itch.io/phantomachy)
 
 ## Credits
 - Sprites were made using a python program, with the original concept art (emphasis on the *concept*) coming from ChatGPT, but it is no longer used.
