@@ -33,10 +33,7 @@ func _process(delta: float) -> void:
 		result_timer -= delta
 		if result_timer <= 0.0:
 			set_process(false)
-			get_tree().change_scene_to_file("res://scenes/stages/main.tscn")
-		return
-	if Input.is_action_just_pressed("ui_cancel"):
-		get_tree().change_scene_to_file("res://ui/character_select.tscn")
+			get_tree().change_scene_to_file("res://ui/character_select.tscn")
 		return
 	for n in voters:
 		var i: int = n - 1
@@ -150,7 +147,7 @@ func build_ui() -> void:
 	
 	status_label = make_label("", 22)
 	col.add_child(status_label)
-	col.add_child(make_label("Left/Right: choose  -  Shoot: vote  -  Down: change vote  -  Esc: back to fighters", 14))
+	col.add_child(make_label("Left/Right: choose  -  Shoot: vote  -  Down: change vote", 14))
 
 
 
