@@ -69,5 +69,16 @@ Bell Tower is this huge, imposing tower with a majestic bell at the top, slowly 
 ## Lore
 and we are **finally** at my favorite section, LORE!
 
-So the Colosseum is a neutral ground where these four phantoms are summoned to fight, over and over, until they die again of boredom.
-Tomb is from the Bell Tower, and died at the top when the bell fell on him at exactly 10:07 AM.
+So the Colosseum is a neutral ground where these four phantoms are forced to fight for godly entertainment, over and over, so much that they would rather die again.
+Tomb is from the Bell Tower, and died at the top when the bell fell on him at exactly 10:07 AM (its just the time the clock was made, no specific reason).
+Snare is a groundskeeper who died tangled in the vines of the graveyard she guarded, lost and abandoned, waiting for time to discover her body.
+Rush was a sacrificial runner (Maze Runners reference) who was supposed to be sacrificed as a cultist ritual, but before he died, he threw the priest down into the pit he would soon fall into.
+Flint was a house knight who drowned in the flooded cellar, abandoned by his master.
+
+## Play it
+**Web (itch.io):** [coming soon!]
+
+## Credits
+- Sprites were made using a python program, with the original concept art (emphasis on the *concept*) coming from ChatGPT, but it is no longer used.
+- Stage art was made by Tungsten
+- Heavy inspiration taken from Gun Mayhem 2, Super Smash Bros., Arena by theChAOTiC (https://scratch.mit.edu/projects/139025103/) and knowkout by devk67 (https://devk67.itch.io/knowkout)
