@@ -18,8 +18,11 @@ size = Vector2(200, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ptop"]
 size = Vector2(200, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pplank"]
+size = Vector2(104, 20)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_blast"]
-size = Vector2(3600, 1660)
+size = Vector2(3600, 2100)
 
 [sub_resource type="Animation" id="Animation_drift"]
 resource_name = "drift"
@@ -198,7 +201,7 @@ _data = {
 [node name="BellTower" type="Node2D" unique_id=1739700001]
 script = ExtResource("1_bt7st")
 stage_name = "Bell Tower"
-camera_bounds = Rect2(-400, -500, 1952, 1400)
+camera_bounds = Rect2(-400, -940, 1952, 1840)
 crate_spawn_x_min = 296.0
 crate_spawn_x_max = 856.0
 crate_spawn_y = -160.0
@@ -413,6 +416,19 @@ polygon = PackedVector2Array(-180, 0, -100, -14, 20, -18, 140, -10, 200, 0, 100,
 position = Vector2(1320, -260)
 scale = Vector2(1.2, 1.2)
 color = Color(0.36, 0.26, 0.24, 0.3)
+polygon = PackedVector2Array(-180, 0, -100, -14, 20, -18, 140, -10, 200, 0, 100, 10, -80, 10)
+
+[node name="Wisp3" type="Polygon2D" parent="Backdrop/Wisps" unique_id=1739700251]
+editor_description = "High wisp above the tower's spires, so the sky the camera shows up to y -940 isn't bare."
+position = Vector2(380, -720)
+scale = Vector2(1.5, 1.3)
+color = Color(0.36, 0.26, 0.24, 0.28)
+polygon = PackedVector2Array(-180, 0, -100, -14, 20, -18, 140, -10, 200, 0, 100, 10, -80, 10)
+
+[node name="Wisp4" type="Polygon2D" parent="Backdrop/Wisps" unique_id=1739700252]
+position = Vector2(960, -880)
+scale = Vector2(1.1, 1)
+color = Color(0.36, 0.26, 0.24, 0.22)
 polygon = PackedVector2Array(-180, 0, -100, -14, 20, -18, 140, -10, 200, 0, 100, 10, -80, 10)
 
 [node name="Shaft" type="Polygon2D" parent="Backdrop" unique_id=1739700046]
@@ -1420,15 +1436,150 @@ offset_bottom = -6.0
 mouse_filter = 2
 color = Color(0.95, 0.74, 0.4, 1)
 
+[node name="PlatformPlank" type="StaticBody2D" parent="." unique_id=1739700231]
+editor_description = "One-way hanging plank under the top ledge, 104 x 20 px, centre (576, 260): top y 250, bottom y 270, x 524..628. Breaks Tomb's drop lane: before it, Tomb could drop through PlatformTop and Shield Quake ~495 px straight onto the floor (max knockback). Now that column ends on this plank (~280 px fall), and the plank itself is only ~220 px above the floor. Ends stop 8 px short of PlatformLow (x 516) and PlatformMid (x 636) so it doesn't read as a step off Mid; both gaps are far narrower than any fighter, so nobody fits through. Hangs on two decorative chains (Hangers) from PlatformTop's underside. one_way_collision is on the CollisionShape2D; player.gd's drop-through looks for it there. Own shape resource. Scale 1; art fills exactly x -52..52, y -10..10."
+position = Vector2(576, 260)
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformPlank" unique_id=1739700232]
+shape = SubResource("RectangleShape2D_pplank")
+one_way_collision = true
+
+[node name="Hangers" type="Node2D" parent="PlatformPlank" unique_id=1739700233]
+editor_description = "Decoration only (no bodies): two thin chains from PlatformTop's underside (world y -10) down to this plank's straps. z_index -1 tucks their ends behind both planks. Kept thin and dim so they never read as walls. Static."
+z_index = -1
+
+[node name="ChainL" type="Line2D" parent="PlatformPlank/Hangers" unique_id=1739700234]
+points = PackedVector2Array(-43, -270, -43, -6)
+width = 3.0
+default_color = Color(0.22, 0.2, 0.2, 1)
+
+[node name="ChainLLinks" type="Line2D" parent="PlatformPlank/Hangers" unique_id=1739700235]
+editor_description = "Zigzag highlight over the chain so it reads as links."
+points = PackedVector2Array(-44.5, -270, -41.5, -262, -44.5, -254, -41.5, -246, -44.5, -238, -41.5, -230, -44.5, -222, -41.5, -214, -44.5, -206, -41.5, -198, -44.5, -190, -41.5, -182, -44.5, -174, -41.5, -166, -44.5, -158, -41.5, -150, -44.5, -142, -41.5, -134, -44.5, -126, -41.5, -118, -44.5, -110, -41.5, -102, -44.5, -94, -41.5, -86, -44.5, -78, -41.5, -70, -44.5, -62, -41.5, -54, -44.5, -46, -41.5, -38, -44.5, -30, -41.5, -22, -44.5, -14)
+width = 1.0
+default_color = Color(0.36, 0.33, 0.31, 1)
+
+[node name="ChainR" type="Line2D" parent="PlatformPlank/Hangers" unique_id=1739700236]
+points = PackedVector2Array(43, -270, 43, -6)
+width = 3.0
+default_color = Color(0.22, 0.2, 0.2, 1)
+
+[node name="ChainRLinks" type="Line2D" parent="PlatformPlank/Hangers" unique_id=1739700237]
+editor_description = "Zigzag highlight over the chain so it reads as links."
+points = PackedVector2Array(41.5, -270, 44.5, -262, 41.5, -254, 44.5, -246, 41.5, -238, 44.5, -230, 41.5, -222, 44.5, -214, 41.5, -206, 44.5, -198, 41.5, -190, 44.5, -182, 41.5, -174, 44.5, -166, 41.5, -158, 44.5, -150, 41.5, -142, 44.5, -134, 41.5, -126, 44.5, -118, 41.5, -110, 44.5, -102, 41.5, -94, 44.5, -86, 41.5, -78, 44.5, -70, 41.5, -62, 44.5, -54, 41.5, -46, 44.5, -38, 41.5, -30, 44.5, -22, 41.5, -14)
+width = 1.0
+default_color = Color(0.36, 0.33, 0.31, 1)
+
+[node name="HookL" type="ColorRect" parent="PlatformPlank/Hangers" unique_id=1739700238]
+editor_description = "Iron eye bolt on PlatformTop's underside (world y -10)."
+offset_left = -46.0
+offset_top = -272.0
+offset_right = -40.0
+offset_bottom = -266.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="HookR" type="ColorRect" parent="PlatformPlank/Hangers" unique_id=1739700239]
+offset_left = 40.0
+offset_top = -272.0
+offset_right = 46.0
+offset_bottom = -266.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="Plank" type="ColorRect" parent="PlatformPlank" unique_id=1739700240]
+offset_left = -52.0
+offset_top = -10.0
+offset_right = 52.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.34, 0.22, 0.12, 1)
+
+[node name="Underside" type="ColorRect" parent="PlatformPlank" unique_id=1739700241]
+offset_left = -52.0
+offset_top = 5.0
+offset_right = 52.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.19, 0.12, 0.07, 1)
+
+[node name="Grain1" type="Line2D" parent="PlatformPlank" unique_id=1739700242]
+points = PackedVector2Array(-48, 0, -24, 0, -18, 2, 12, 2)
+width = 1.0
+default_color = Color(0.26, 0.16, 0.09, 1)
+
+[node name="Grain2" type="Line2D" parent="PlatformPlank" unique_id=1739700243]
+points = PackedVector2Array(22, -1, 48, -1)
+width = 1.0
+default_color = Color(0.26, 0.16, 0.09, 1)
+
+[node name="Seam1" type="ColorRect" parent="PlatformPlank" unique_id=1739700244]
+offset_left = -18.0
+offset_top = -6.0
+offset_right = -16.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.15, 0.09, 0.05, 1)
+
+[node name="Seam2" type="ColorRect" parent="PlatformPlank" unique_id=1739700245]
+offset_left = 16.0
+offset_top = -6.0
+offset_right = 18.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.15, 0.09, 0.05, 1)
+
+[node name="StrapL" type="ColorRect" parent="PlatformPlank" unique_id=1739700246]
+offset_left = -46.0
+offset_top = -6.0
+offset_right = -40.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="StrapR" type="ColorRect" parent="PlatformPlank" unique_id=1739700247]
+offset_left = 40.0
+offset_top = -6.0
+offset_right = 46.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.14, 1)
+
+[node name="RivetL" type="ColorRect" parent="PlatformPlank" unique_id=1739700248]
+offset_left = -44.0
+offset_top = 0.0
+offset_right = -42.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.6, 0.55, 0.48, 1)
+
+[node name="RivetR" type="ColorRect" parent="PlatformPlank" unique_id=1739700249]
+offset_left = 42.0
+offset_top = 0.0
+offset_right = 44.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.6, 0.55, 0.48, 1)
+
+[node name="Edge" type="ColorRect" parent="PlatformPlank" unique_id=1739700250]
+offset_left = -52.0
+offset_top = -10.0
+offset_right = 52.0
+offset_bottom = -6.0
+mouse_filter = 2
+color = Color(0.95, 0.74, 0.4, 1)
+
 [node name="BlastZone" type="Area2D" parent="." unique_id=1739700226]
-editor_description = "KO area, same setup as the Colosseum's (layer 32, mask 2, blast_zone.gd). Rect x -1224..2376, y -560..1100: sides 1500 px past the floor edges (wide), top 530 px above the top ledge (close, but Snare's full four jumps from the top ledge still stay inside), bottom 630 px below the floor (same as the Colosseum)."
+editor_description = "KO area, same setup as the Colosseum's (layer 32, mask 2, blast_zone.gd). Rect x -1224..2376, y -1000..1100 (shape size 3600 x 2100 at (576, 50)): sides 1500 px past the floor edges (wide), top 970 px above the top ledge (Snare's full four jumps from the top ledge reach only about y -550, so there's ~450 px to spare), bottom 630 px below the floor (same as the Colosseum). camera_bounds (y -940..900) sits inside it."
 collision_layer = 32
 collision_mask = 2
 script = ExtResource("2_bt7bz")
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BlastZone" unique_id=1739700227]
-position = Vector2(576, 270)
+position = Vector2(576, 50)
 shape = SubResource("RectangleShape2D_blast")
 metadata/_edit_lock_ = true
 
