@@ -4,7 +4,7 @@ const CARD_BG := Color("2a2a40")
 const RESULT_TIME := 1.5
 
 var options := []
-var voters := []
+var joined := [false, false, false, false]
 var cursor := [0, 0, 0, 0]
 var voted := [false, false, false, false]
 var winner := -1
@@ -20,10 +20,8 @@ func _ready() -> void:
 	for s in Game.STAGES:
 		options.append(s)
 	options.append({"name": "Random", "path": ""})
-	for entry in Game.setup:
-		voters.append(entry["player_number"])
-	if voters.is_empty():
-		voters = [1, 2]
+	for n in Game.joined_players:
+		joined[n - 1] = true
 	build_ui()
 	refresh()
 
@@ -35,9 +33,15 @@ func _process(delta: float) -> void:
 			set_process(false)
 			get_tree().change_scene_to_file("res://ui/character_select.tscn")
 		return
-	for n in voters:
-		var i: int = n - 1
-		var p := "p%d_" % n
+	for i in 4:
+		var p := "p%d_" % (i + 1)
+		if not joined[i]:
+			for a in ["left", "right", "jump", "down"]:
+				if Input.is_action_just_pressed(p + a):
+					joined[i] = true
+					refresh()
+					break
+			continue
 		if voted[i]:
 			if Input.is_action_just_pressed(p + "down"):
 				voted[i] = false
@@ -52,13 +56,18 @@ func _process(delta: float) -> void:
 			elif Input.is_action_just_pressed(p + "shoot"):
 				voted[i] = true
 				refresh()
+			elif Input.is_action_just_pressed(p + "down"):
+				joined[i] = false
+				refresh()
 	if everyone_voted():
 		pick_winner()
 
 
 func everyone_voted() -> bool:
-	for n in voters:
-		if not voted[n - 1]:
+	if joined.count(true) < 2:
+		return false
+	for i in 4:
+		if joined[i] and not voted[i]:
 			return false
 	return true
 
@@ -67,8 +76,9 @@ func pick_winner() -> void:
 	var counts := []
 	counts.resize(options.size())
 	counts.fill(0)
-	for n in voters:
-		counts[cursor[n - 1]] += 1
+	for i in 4:
+		if joined[i]:
+			counts[cursor[i]] += 1
 	var best: int = counts.max()
 	var tied := []
 	for o in options.size():
@@ -90,6 +100,11 @@ func pick_winner() -> void:
 		text = "Tie, broken at random. " + text
 	status_label.text = text
 	result_timer = RESULT_TIME
+	
+	Game.joined_players.clear()
+	for i in 4:
+		if joined[i]:
+			Game.joined_players.append(i + 1)
 	refresh()
 
 
@@ -99,19 +114,23 @@ func refresh() -> void:
 		style.border_color = Color.WHITE if o == winner else CARD_BG
 		for old in card_tags[o].get_children():
 			old.queue_free()
-		for n in voters:
-			if cursor[n - 1] != o:
+		for i in 4:
+			if not joined[i] or cursor[i] != o:
 				continue
-			var tag := make_label("P%d" % n, 18)
-			tag.add_theme_color_override("font_color", Game.PLAYER_COLORS[n - 1])
-			tag.modulate.a = 1.0 if voted[n - 1] else 0.4
+			var tag := make_label("P%d" % (i + 1), 18)
+			tag.add_theme_color_override("font_color", Game.PLAYER_COLORS[i])
+			tag.modulate.a = 1.0 if voted[i] else 0.4
 			card_tags[o].add_child(tag)
 	if winner < 0:
-		var waiting := PackedStringArray()
-		for n in voters:
-			if not voted[n - 1]:
-				waiting.append("P%d" % n)
-		status_label.text = "Waiting for %s to vote" % ", ".join(waiting)
+		var joined_count: int = joined.count(true)
+		if joined_count < 2:
+			status_label.text = "Need at least 2 players (%d joined)" % joined_count
+		else:
+			var waiting := PackedStringArray()
+			for i in 4:
+				if joined[i] and not voted[i]:
+					waiting.append("P%d" % (i + 1))
+			status_label.text = "Waiting for %s to vote" % ", ".join(waiting)
 
 
 func build_ui() -> void:
@@ -147,9 +166,7 @@ func build_ui() -> void:
 	
 	status_label = make_label("", 22)
 	col.add_child(status_label)
-	col.add_child(make_label("Left/Right: choose  -  Shoot: vote  -  Down: change vote", 14))
-
-
+	col.add_child(make_label("Join: any of your direction keys  -  Left/Right: choose  -  Shoot: vote  -  Down: change vote / leave", 14))
 
 
 func make_label(text: String, font_size: int) -> Label:

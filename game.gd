@@ -33,6 +33,7 @@ var last_freeze_time: float = -10.0
 var shake_index := 2
 var stage_path := "res://scenes/stages/colosseum.tscn"
 var stage_was_random := false
+var joined_players: Array = []
 
 func screen_shake() -> float:
 	return SHAKE_LEVELS[shake_index]

@@ -19,9 +19,13 @@ var settings_row := 0
 
 func _ready() -> void:
 	Game.match_started = false
+	var players: Array = Game.joined_players
+	if players.is_empty():
+		players = [1, 2]
+	for n in players:
+		joined[n - 1] = true
 	for entry in Game.setup:
 		var i: int = entry["player_number"] - 1
-		joined[i] = true
 		choice[i] = max(0, Game.FIGHTERS.find(entry["fighter"]))
 	build_ui()
 	refresh()
@@ -56,14 +60,9 @@ func _process(delta: float) -> void:
 		return
 	
 	for i in 4:
-		var p := "p%d_" % (i + 1)
 		if not joined[i]:
-			for a in ["left", "right", "jump", "down"]:
-				if Input.is_action_just_pressed(p + a):
-					joined[i] = true
-					refresh()
-					break
 			continue
+		var p := "p%d_" % (i + 1)
 		if locked[i]:
 			if Input.is_action_just_pressed(p + "down"):
 				locked[i] = false
@@ -77,9 +76,6 @@ func _process(delta: float) -> void:
 				refresh()
 			elif Input.is_action_just_pressed(p + "shoot"):
 				locked[i] = true
-				refresh()
-			elif Input.is_action_just_pressed(p + "down"):
-				joined[i] = false
 				refresh()
 	
 	if can_start():
@@ -140,7 +136,7 @@ func refresh() -> void:
 		var k: Dictionary = Game.KEYS[i]
 		if not joined[i]:
 			s["header"].text = "P%d" % (i + 1)
-			s["name"].text = "press %s to join" % k["name"]
+			s["name"].text = "not playing"
 			s["role"].text = ""
 			s["hint"].text = ""
 			s["legend"].text = ""
@@ -153,7 +149,7 @@ func refresh() -> void:
 			if locked[i]:
 				s["hint"].text = "LOCKED IN  -  %s to undo" % k["down"]
 			else:
-				s["hint"].text = "%s %s choose - %s lock in - %s leave" % [k["left"], k["right"], k["shoot"], k["down"]]
+				s["hint"].text = "%s %s choose - %s lock in" % [k["left"], k["right"], k["shoot"]]
 			s["legend"].text = "Jump %s   Shoot %s   Super %s" % [k["jump"], k["shoot"], k["super"]]
 			s["card"].modulate.a = 1.0
 
@@ -233,7 +229,7 @@ func build_ui() -> void:
 		slot["card"] = card
 		slots.append(slot)
 
-	col.add_child(make_label("Join: any of your direction keys  -  Left/Right: choose  -  Shoot: lock in  -  Down: back  -  Esc: settings", 14))
+	col.add_child(make_label("Left/Right: choose  -  Shoot: lock in  -  Down: undo lock-in  -  Esc: settings", 14))
 
 	settings_panel = make_panel(Color("101018"))
 	add_child(settings_panel)
