@@ -710,17 +710,18 @@ func rush_super(frame: int, new_frame: bool, delta: float) -> void:
 			if target.take_hit(3, Vector2(facing, 0), 60):
 				target.hitstun_timer = maxf(target.hitstun_timer, 0.5)  # stunned until the burst
 				combo_hitstun(target, frame)
-	if new_frame and frame == 3:  # dash over: carried enemies stop where they are, inside the burst box
+	if new_frame and frame == 3:
+		carry_slash_hits()
+		var spot := global_position + Vector2(facing * 70.0, 0)
 		var carrying := false
 		for target in slash_hits:
 			if is_instance_valid(target):
 				target.knockback_velocity = Vector2.ZERO
-				if not target.is_out:
+				if not target.is_out and target.global_position.distance_to(spot) < 25.0 and not target.has_ground_below(0.0):
 					carrying = true
-		# Off-stage check, decided once: no ground under Rush or under the enemy he's carrying
-		if carrying and not has_ground_below(0.0) and not has_ground_below(facing * 70.0):
+		if carrying and not has_ground_below(0.0):
 			rush_diving = true
-			super_velocity = Vector2(0, rush_dive_speed)  # constant speed: supers have no gravity
+			super_velocity = Vector2(0, rush_dive_speed)
 	if new_frame and frame == 6:  # explosion burst = the finisher
 		for target in get_enemies_in_box(Vector2(85, -5), Vector2(170, 110)):
 			if rush_diving:  # off-stage: low launch away from the stage centre
@@ -743,7 +744,8 @@ func carry_slash_hits() -> void:
 			continue
 		var dx: float = global_position.x + facing * 70.0 - target.global_position.x
 		var dy: float = global_position.y - target.global_position.y
-		target.move_and_collide(Vector2(dx, dy))
+		target.move_and_collide(Vector2(dx, 0))
+		target.move_and_collide(Vector2(0, dy))
 		target.velocity.y = 0.0
 
 
