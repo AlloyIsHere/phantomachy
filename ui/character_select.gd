@@ -155,7 +155,10 @@ func build_ui() -> void:
 	col.add_theme_constant_override("separation", 16)
 	margin.add_child(col)
 	col.add_child(make_label("Choose your fighters", 40))
-
+	var stage_label := make_label("Stage %s" % Game.current_stage_name(), 24)
+	stage_label.add_theme_color_override("font_color", Color("ffd23f"))
+	col.add_child(stage_label)
+	
 	var fighter_row := HBoxContainer.new()
 	fighter_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	fighter_row.add_theme_constant_override("separation", 12)

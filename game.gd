@@ -43,6 +43,13 @@ func random_stage() -> Dictionary:
 	return STAGES.pick_random()
 
 
+func current_stage_name() -> String:
+	for s in STAGES:
+		if s["path"] == stage_path:
+			return s["name"]
+	return "Unknown"
+
+
 func rematch() -> void:
 	if stage_was_random:
 		stage_path = random_stage()["path"]
