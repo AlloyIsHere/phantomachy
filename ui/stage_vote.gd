@@ -13,6 +13,10 @@ var result_timer := 0.0
 var cards := []
 var card_tags := []
 var status_label: Label
+var settings_open := false
+var settings_panel: PanelContainer
+var settings_label: Label
+var settings_row := 0
 
 
 func _ready() -> void:
@@ -33,6 +37,33 @@ func _process(delta: float) -> void:
 			set_process(false)
 			get_tree().change_scene_to_file("res://ui/character_select.tscn")
 		return
+	
+	if Input.is_action_just_pressed("ui_cancel"):
+		settings_open = not settings_open
+		settings_panel.visible = settings_open
+		if not settings_open:
+			Game.save_settings()
+	if settings_open:
+		if Input.is_action_just_pressed("ui_up"):
+			settings_row = wrapi(settings_row - 1, 0, 2)
+		if Input.is_action_just_pressed("ui_down"):
+			settings_row = wrapi(settings_row + 1, 0, 2)
+		
+		var dir := 0
+		if Input.is_action_just_pressed("ui_left"):
+			dir = -1
+		if Input.is_action_just_pressed("ui_right"):
+			dir = 1
+		if dir != 0:
+			if settings_row == 0:
+				Game.stocks = clampi(Game.stocks + dir, 1, 9)
+			else:
+				Game.shake_index = clampi(Game.shake_index + dir, 0, Game.SHAKE_LEVELS.size() - 1)
+		var mark := ["  ", "  "]
+		mark[settings_row] = "> "
+		settings_label.text = "SETTINGS\n\n%sLives:  < %d >\n%sScreen shake:  < %s >\n\nUp/Down choose  -  Left/Right change  -  Esc close" % [mark[0], Game.stocks, mark[1], Game.SHAKE_NAMES[Game.shake_index]]
+		return
+	
 	for i in 4:
 		var p := "p%d_" % (i + 1)
 		if not joined[i]:
@@ -166,7 +197,16 @@ func build_ui() -> void:
 	
 	status_label = make_label("", 22)
 	col.add_child(status_label)
-	col.add_child(make_label("Join: any of your direction keys  -  Left/Right: choose  -  Shoot: vote  -  Down: change vote / leave", 14))
+	col.add_child(make_label("Join: any of your direction keys  -  Left/Right: choose  -  Shoot: vote  -  Down: change vote / leave  -  Esc: settings", 14))
+	
+	settings_panel = make_panel(Color("101018"))
+	add_child(settings_panel)
+	settings_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	settings_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	settings_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	settings_label = make_label("", 26)
+	settings_panel.add_child(settings_label)
+	settings_panel.hide()
 
 
 func make_label(text: String, font_size: int) -> Label:
