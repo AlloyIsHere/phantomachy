@@ -2,6 +2,8 @@ extends Control
 
 const CARD_BG := Color("2a2a40")
 const RESULT_TIME := 1.5
+const ROLL_TIME := 2.5
+const ROLL_STEPS := 15
 
 var options := []
 var joined := [false, false, false, false]
@@ -9,6 +11,11 @@ var cursor := [0, 0, 0, 0]
 var voted := [false, false, false, false]
 var winner := -1
 var result_timer := 0.0
+var result_text := ""
+var roll_cards := []
+var roll_target := 0
+var roll_steps := 0
+var roll_timer := 0.0
 
 var cards := []
 var card_tags := []
@@ -32,6 +39,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if winner >= 0:
+		if roll_timer > 0.0:
+			roll_timer -= delta
+			update_roll()
+			return
 		result_timer -= delta
 		if result_timer <= 0.0:
 			set_process(false)
@@ -131,12 +142,37 @@ func pick_winner() -> void:
 		text = "Tie, broken at random. " + text
 	status_label.text = text
 	result_timer = RESULT_TIME
+	result_text = text
+	if is_random:
+		start_roll(range(Game.STAGES.size()), Game.STAGES.find(stage), "Random wins! Picking a stage...")
+	elif tied.size() > 1:
+		start_roll(tied, winner, "It's a tie! Picking winner...")
 	
 	Game.joined_players.clear()
 	for i in 4:
 		if joined[i]:
 			Game.joined_players.append(i + 1)
 	refresh()
+
+
+func start_roll(between: Array, target_card: int, text: String) -> void:
+	roll_cards = between
+	roll_target = roll_cards.find(target_card)
+	roll_steps = ROLL_STEPS + randi() % roll_cards.size()
+	roll_timer = ROLL_TIME
+	status_label.text = text
+	update_roll()
+
+
+func update_roll() -> void:
+	var t := maxf(roll_timer / ROLL_TIME, 0.0)
+	var steps_left := ceili(roll_steps * t * t)
+	var lit: int = roll_cards[posmod(roll_target - steps_left, roll_cards.size())]
+	if lit != winner:
+		winner = lit
+		refresh()
+	if roll_timer <= 0.0:
+		status_label.text = result_text
 
 
 func refresh() -> void:
