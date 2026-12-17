@@ -8,16 +8,17 @@ The game is played on one keyboard, without controllers, and is made to be playe
 
 ## How a match works
 
-You start the game by joining on the character selection screen with any of your direction keys.
-You need at least 2 players to start a game. Use your left/right keys to pick a fighter, use shoot to ready up, and down to unready or leave the game.
-Press ESC on the select screen to open settings, where you can determine the amount of **lives** (1-9) and **screen shake**.
-Once that phase is over, you move on to the map selection screen, where all players vote on maps, or random.
+You start the game by joining on the stage vote screen with any of your direction keys.
+You need at least 2 players to start a game. Use your left/right keys to pick the map, use shoot to select a map, or vote for random.
+Open the settings menu by pressing ESC or backspace on the map selection screen where you can determine the amount of **lives** (1-9) and **screen shake**.
+After that, you pick a fighter, use shoot to ready up, and down to unready.
+Press ESC or backspace on the character select screen to return to map selection.
 
 Everyone starts with a pistol, with random crates containing guns falling from the sky. The potential weapons are **SMG, Shotgun, Sniper, and Minigun**. 
 Damage % goes up as you get hit. The higher it is, the more knockback you take.
 The last phantom with lives left wins.
 The super meter fills both from damage you deal *and* damage you take.
-Pause (ESC) during a game to **Resume, Restart, or go Back to Select**. 
+Pause (ESC / Backspace) during a game to **Resume, Restart, or go Back to Select**. 
 After a match, you can rematch on the same map (or a Random map if that was voted for).
 
 Me personally, I love it when two players have one life left and it all comes down to a high-stakes one versus one, with the other two players watching in awe in the back.
@@ -33,18 +34,18 @@ All four players share one keyboard:
 | P3 | J / L | I | K | U | O |
 | P4 | F / H | T | G | R | Y |
 
-- **Jump:** Hold to jump higher. Each fighter has a different amount of available jumps.
+- **Jump:** Hold to jump higher. Each fighter has a variable amount of available jumps.
 - **Down:** Fall faster or drop through platforms (not the floor, fortunately 😅).
 - **Shoot:** Fires your weapon.
 - **Super:** Use this when your super meter is full.
-- **Esc:** pause (in a match) / settings (on character select).
+- **Esc/Backspace:** pause (in a match) / settings (on stage vote).
 
 ## Fighters
 
-Flint: The default character. The first one you'd unlock in most games (and first one made in our case), but in this one we've changed his title to 'All-rounder', which, in my opinion, is not much better.
-Rush: The speedster. Is faster and has a dash-based super. Ooooh and do I have a story for this guy. While making his super, I knew I wanted to have a dash, and while trying to make it pierce, I somehow made him drag enemies off the stage. Then, I realized that I could give him an extra jump (from 2 to 3) and make it so that he falls down with his opponent, with the person with more jumps typically winning.
-Tomb: The tank. He was based off of, specifically Slate from Knowkout (a Smash-type game that was made at a hackathon I went to, which actually gave me the inspiration for this game: https://devk67.itch.io/knowkout). I just imagined his super, and the first thing that came to mind was a big smash. So that's what I did.
-Snare: The only female phantom on this roster (for inclusivity purposes), although Rush's gender isn't confirmed. She is based off of the vines that grow in her home map, the graveyard, but lore comes later.
+- Flint: The default character. The first one you'd unlock in most games (and first one made in our case), but in this one we've changed his title to 'All-rounder', which, in my opinion, is not much better.
+- Rush: The speedster. Is faster and has a dash-based super. Ooooh and do I have a story for this guy. While making his super, I knew I wanted to have a dash, and while trying to make it pierce, I somehow made him drag enemies off the stage. Then, I realized that I could give him an extra jump (from 2 to 3) and make it so that he falls down with his opponent, with the person with more jumps typically winning.
+- Tomb: The tank. He was based off of, specifically Slate from Knowkout (a Smash-type game that was made at a hackathon I went to, which actually gave me the inspiration for this game: https://devk67.itch.io/knowkout). I just imagined his super, and the first thing that came to mind was a big smash. So that's what I did.
+- Snare: The only female phantom on this roster (for inclusivity purposes), although Rush's gender isn't confirmed. She is based off of the vines that grow in her home map, the graveyard, but lore comes later.
 
 | Fighter | Role | Jumps | Super | Facts |
 |---|---|---|---|---|
@@ -76,7 +77,7 @@ Rush was a sacrificial runner (Maze Runners reference) who was supposed to be sa
 Flint was a house knight who drowned in the flooded cellar, abandoned by his master.
 
 ## Play it
-**Web (itch.io):** LINK(https://4lloy.itch.io/phantomachy)
+**Web (itch.io):** [itch.io link](https://4lloy.itch.io/phantomachy)
 
 ## Credits
 - Sprites were made using a python program, with the original concept art (emphasis on the *concept*) coming from ChatGPT, but it is no longer used.
