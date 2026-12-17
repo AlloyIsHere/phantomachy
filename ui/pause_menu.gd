@@ -102,7 +102,7 @@ func build_ui() -> void:
 		var l := make_label(t, 32)
 		box.add_child(l)
 		option_labels.append(l)
-	box.add_child(make_label("Jump/Down: choose - Enter: confirm - Esc: resume", 16))
+	box.add_child(make_label("Jump/Down: choose - Enter: confirm - Esc/Backspace: resume", 16))
 	update_highlight()
 
 

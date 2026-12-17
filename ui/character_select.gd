@@ -210,7 +210,7 @@ func build_ui() -> void:
 		slot["card"] = card
 		slots.append(slot)
 	
-	col.add_child(make_label("Left/Right: choose  -  Shoot: lock in  -  Down: undo lock-in  -  Esc: back to stage vote", 14))
+	col.add_child(make_label("Left/Right: choose  -  Shoot: lock in  -  Down: undo lock-in  -  Esc/Backspace: back to stage vote", 14))
 
 
 func make_label(text: String, font_size: int) -> Label:

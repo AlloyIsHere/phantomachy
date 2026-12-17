@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 				Game.shake_index = clampi(Game.shake_index + dir, 0, Game.SHAKE_LEVELS.size() - 1)
 		var mark := ["  ", "  "]
 		mark[settings_row] = "> "
-		settings_label.text = "SETTINGS\n\n%sLives:  < %d >\n%sScreen shake:  < %s >\n\nUp/Down choose  -  Left/Right change  -  Esc close" % [mark[0], Game.stocks, mark[1], Game.SHAKE_NAMES[Game.shake_index]]
+		settings_label.text = "SETTINGS\n\n%sLives:  < %d >\n%sScreen shake:  < %s >\n\nUp/Down choose  -  Left/Right change  -  Esc/Backspace close" % [mark[0], Game.stocks, mark[1], Game.SHAKE_NAMES[Game.shake_index]]
 		return
 	
 	for i in 4:
@@ -233,7 +233,7 @@ func build_ui() -> void:
 	
 	status_label = make_label("", 22)
 	col.add_child(status_label)
-	col.add_child(make_label("Join: any of your direction keys  -  Left/Right: choose  -  Shoot: vote  -  Down: change vote / leave  -  Esc: settings", 14))
+	col.add_child(make_label("Join: any of your direction keys  -  Left/Right: choose  -  Shoot: vote  -  Down: change vote / leave  -  Esc/Backspace: settings", 14))
 	
 	settings_panel = make_panel(Color("101018"))
 	add_child(settings_panel)
