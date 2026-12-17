@@ -42,7 +42,7 @@ func setup(players: Array) -> void:
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		var anims: PackedStringArray = p.fighter.sprite_frames.get_animation_names()
 		if anims.size() > 0:
-			icon.texture = p.fighter.sprite_frames.get_frame_texture(anims[0], 0)
+			icon.texture = p.fighter.sprite_frames.get_frame_texture("idle", 0)
 		top.add_child(icon)
 		var name_label := make_label("P%d %s" % [p.player_number, p.fighter.fighter_name], 16)
 		name_label.add_theme_color_override("font_color", color)

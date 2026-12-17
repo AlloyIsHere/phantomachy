@@ -155,8 +155,8 @@ func build_ui() -> void:
 	col.add_theme_constant_override("separation", 16)
 	margin.add_child(col)
 	col.add_child(make_label("Choose your fighters", 40))
-	var stage_label := make_label("Stage %s" % Game.current_stage_name(), 24)
-	stage_label.add_theme_color_override("font_color", Color("ffd23f"))
+	var stage_label := make_label("Stage: %s" % Game.current_stage_name(), 24)
+	stage_label.add_theme_color_override("font_color", Color("ffffffff"))
 	col.add_child(stage_label)
 	
 	var fighter_row := HBoxContainer.new()
@@ -165,10 +165,21 @@ func build_ui() -> void:
 	col.add_child(fighter_row)
 	for f in Game.FIGHTERS:
 		var card := make_panel(CARD_BG)
-		card.custom_minimum_size = Vector2(200, 110)
+		card.custom_minimum_size = Vector2(260, 110)
 		fighter_row.add_child(card)
+		var line := HBoxContainer.new()
+		card.add_child(line)
+		var portrait := TextureRect.new()
+		portrait.custom_minimum_size = Vector2(128, 128)
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if f.sprite_frames != null and f.sprite_frames.has_animation("idle"):
+			portrait.texture = f.sprite_frames.get_frame_texture("idle", 0)
+		line.add_child(portrait)
 		var box := VBoxContainer.new()
-		card.add_child(box)
+		box.alignment = BoxContainer.ALIGNMENT_CENTER
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(box)
 		box.add_child(make_label(f.fighter_name, 26))
 		box.add_child(make_label(f.role, 16))
 		var tags := HBoxContainer.new()

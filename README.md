@@ -4,7 +4,7 @@
 Phantomachy is a local 2-4 player platform fighter made in Godot.
 
 The name "Phantomachy" (a battle of phantoms) was chosen because I wanted it to do something with phantoms, as I was initially just making this for HackClub Phantom, but then it later turned into something I actually care about. 
-The game is played on one keyboard, without controllers, and is made to be played with your friends during the school day or at parties, when you don't have a copy of Brawlhalla or Super Smash Bros on hand, but you do have a computer. The game is a mix of Super Smash Bros and Gun Mayhem 2, because you collect guns that drop from the sky and use it to shoot people off the blast zone as each bullet increments their knockback percentage. Throughout the development of this game, I was imagining ways that small actions I take during development could allow future players to find some neat gimmick about the game as they are learning to play.
+The game is played on one keyboard, without controllers, and is made to be played with your friends during the school day or at parties, when you don't have a copy of Brawlhalla or Super Smash Bros. on hand, but you do have a computer. The game is a mix of Super Smash Bros/ and Gun Mayhem 2, because you collect guns that drop from the sky and use it to shoot people off the blast zone as each bullet increments their knockback percentage. Throughout the development of this game, I was imagining ways that small actions I take during development could allow future players to find some neat gimmick about the game as they are learning to play.
 
 ## How a match works
 
@@ -44,7 +44,7 @@ All four players share one keyboard:
 
 - Flint: The default character. The first one you'd unlock in most games (and first one made in our case), but in this one we've changed his title to 'All-rounder', which, in my opinion, is not much better.
 - Rush: The speedster. Is faster and has a dash-based super. Ooooh and do I have a story for this guy. While making his super, I knew I wanted to have a dash, and while trying to make it pierce, I somehow made him drag enemies off the stage. Then, I realized that I could give him an extra jump (from 2 to 3) and make it so that he falls down with his opponent, with the person with more jumps typically winning.
-- Tomb: The tank. He was based off of, specifically Slate from Knowkout (a Smash-type game that was made at a hackathon I went to, which actually gave me the inspiration for this game: https://devk67.itch.io/knowkout). I just imagined his super, and the first thing that came to mind was a big smash. So that's what I did.
+- Tomb: The tank. He was based off of, specifically Slate from Knowkout (a Smash-type game that was made at a hackathon I went to, which actually gave me the inspiration for this game: [LINK](https://devk67.itch.io/knowkout)). I just imagined Tomb's super, and the first thing that came to mind was a big smash. So that's what I did.
 - Snare: The only female phantom on this roster (for inclusivity purposes), although Rush's gender isn't confirmed. She is based off of the vines that grow in her home map, the graveyard, but lore comes later.
 
 | Fighter | Role | Jumps | Super | Facts |
