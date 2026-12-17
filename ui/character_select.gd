@@ -11,17 +11,17 @@ var fighter_cards := []
 var fighter_tags := []
 var slots := []
 var status_label: Label
-var settings_open := false
-var settings_panel: PanelContainer
-var settings_label: Label
-var settings_row := 0
 
 
 func _ready() -> void:
 	Game.match_started = false
+	var players: Array = Game.joined_players
+	if players.is_empty():
+		players = [1, 2]
+	for n in players:
+		joined[n - 1] = true
 	for entry in Game.setup:
 		var i: int = entry["player_number"] - 1
-		joined[i] = true
 		choice[i] = max(0, Game.FIGHTERS.find(entry["fighter"]))
 	build_ui()
 	refresh()
@@ -29,41 +29,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
-		settings_open = not settings_open
-		settings_panel.visible = settings_open
-		start_timer = -1.0
-		if not settings_open:
-			Game.save_settings()
-	if settings_open:
-		if Input.is_action_just_pressed("ui_up"):
-			settings_row = wrapi(settings_row - 1, 0, 2)
-		if Input.is_action_just_pressed("ui_down"):
-			settings_row = wrapi(settings_row + 1, 0, 2)
-		
-		var dir := 0
-		if Input.is_action_just_pressed("ui_left"):
-			dir = -1
-		if Input.is_action_just_pressed("ui_right"):
-			dir = 1
-		if dir != 0:
-			if settings_row == 0:
-				Game.stocks = clampi(Game.stocks + dir, 1, 9)
-			else:
-				Game.shake_index = clampi(Game.shake_index + dir, 0, Game.SHAKE_LEVELS.size() - 1)
-		var mark := ["  ", "  "]
-		mark[settings_row] = "> "
-		settings_label.text = "SETTINGS\n\n%sLives:  < %d >\n%sScreen shake:  < %s >\n\nUp/Down choose  -  Left/Right change  -  Esc close" % [mark[0], Game.stocks, mark[1], Game.SHAKE_NAMES[Game.shake_index]]
+		save_setup()
+		get_tree().change_scene_to_file("res://ui/stage_vote.tscn")
 		return
 	
 	for i in 4:
-		var p := "p%d_" % (i + 1)
 		if not joined[i]:
-			for a in ["left", "right", "jump", "down"]:
-				if Input.is_action_just_pressed(p + a):
-					joined[i] = true
-					refresh()
-					break
 			continue
+		var p := "p%d_" % (i + 1)
 		if locked[i]:
 			if Input.is_action_just_pressed(p + "down"):
 				locked[i] = false
@@ -77,9 +50,6 @@ func _process(delta: float) -> void:
 				refresh()
 			elif Input.is_action_just_pressed(p + "shoot"):
 				locked[i] = true
-				refresh()
-			elif Input.is_action_just_pressed(p + "down"):
-				joined[i] = false
 				refresh()
 	
 	if can_start():
@@ -109,12 +79,16 @@ func can_start() -> bool:
 	return joined_count() >= 2 and waiting_players().is_empty()
 
 
-func start_match() -> void:
+func save_setup() -> void:
 	Game.setup.clear()
 	for i in 4:
 		if joined[i]:
 			Game.setup.append({"player_number": i + 1, "fighter": Game.FIGHTERS[choice[i]]})
-	get_tree().change_scene_to_file("res://ui/stage_vote.tscn")
+
+
+func start_match() -> void:
+	save_setup()
+	get_tree().change_scene_to_file("res://scenes/stages/main.tscn")
 
 
 func refresh() -> void:
@@ -140,7 +114,7 @@ func refresh() -> void:
 		var k: Dictionary = Game.KEYS[i]
 		if not joined[i]:
 			s["header"].text = "P%d" % (i + 1)
-			s["name"].text = "press %s to join" % k["name"]
+			s["name"].text = "not playing"
 			s["role"].text = ""
 			s["hint"].text = ""
 			s["legend"].text = ""
@@ -153,7 +127,7 @@ func refresh() -> void:
 			if locked[i]:
 				s["hint"].text = "LOCKED IN  -  %s to undo" % k["down"]
 			else:
-				s["hint"].text = "%s %s choose - %s lock in - %s leave" % [k["left"], k["right"], k["shoot"], k["down"]]
+				s["hint"].text = "%s %s choose - %s lock in" % [k["left"], k["right"], k["shoot"]]
 			s["legend"].text = "Jump %s   Shoot %s   Super %s" % [k["jump"], k["shoot"], k["super"]]
 			s["card"].modulate.a = 1.0
 
@@ -181,7 +155,10 @@ func build_ui() -> void:
 	col.add_theme_constant_override("separation", 16)
 	margin.add_child(col)
 	col.add_child(make_label("Choose your fighters", 40))
-
+	var stage_label := make_label("Stage %s" % Game.current_stage_name(), 24)
+	stage_label.add_theme_color_override("font_color", Color("ffd23f"))
+	col.add_child(stage_label)
+	
 	var fighter_row := HBoxContainer.new()
 	fighter_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	fighter_row.add_theme_constant_override("separation", 12)
@@ -232,15 +209,8 @@ func build_ui() -> void:
 		slot["header"].add_theme_color_override("font_color", Game.PLAYER_COLORS[i])
 		slot["card"] = card
 		slots.append(slot)
-
-	col.add_child(make_label("Join: any of your direction keys  -  Left/Right: choose  -  Shoot: lock in  -  Down: back  -  Esc: settings", 14))
-
-	settings_panel = make_panel(Color("101018"))
-	add_child(settings_panel)
-	settings_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	settings_label = make_label("", 26)
-	settings_panel.add_child(settings_label)
-	settings_panel.hide()
+	
+	col.add_child(make_label("Left/Right: choose  -  Shoot: lock in  -  Down: undo lock-in  -  Esc/Backspace: back to stage vote", 14))
 
 
 func make_label(text: String, font_size: int) -> Label:
