@@ -971,19 +971,19 @@ polygon = PackedVector2Array(-1400, 1100, 2600, 1100, 2600, 1500, -1400, 1500)
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1739700157]
 
 [node name="Spawn1" type="Marker2D" parent="SpawnPoints" unique_id=1739700158 groups=["spawn_points"]]
-position = Vector2(336, 400)
+position = Vector2(336, 420)
 metadata/_edit_lock_ = true
 
 [node name="Spawn2" type="Marker2D" parent="SpawnPoints" unique_id=1739700159 groups=["spawn_points"]]
-position = Vector2(816, 400)
+position = Vector2(816, 420)
 metadata/_edit_lock_ = true
 
 [node name="Spawn3" type="Marker2D" parent="SpawnPoints" unique_id=1739700160 groups=["spawn_points"]]
-position = Vector2(486, 400)
+position = Vector2(486, 420)
 metadata/_edit_lock_ = true
 
 [node name="Spawn4" type="Marker2D" parent="SpawnPoints" unique_id=1739700161 groups=["spawn_points"]]
-position = Vector2(666, 400)
+position = Vector2(666, 420)
 metadata/_edit_lock_ = true
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1739700162]
