@@ -49,6 +49,8 @@ const BULLET_SCENE = preload("res://weapons/bullet.tscn")
 @export var tomb_quake_shake: float = 0.5
 @export var hit_flash_time: float = 0.08
 @export var hit_flash_color: Color = Color(3, 3, 3)
+@export var in_lobby: bool = false
+@export var lobby_shove_knockback: float = 300.0
 
 
 var facing: int = 1
@@ -73,6 +75,9 @@ var damage_percent: float = 0.0
 @export var rush_offstage_stun: float = 0.55    # off-stage burst: minimum hitstun (s) for the victim
 @export var rush_hang_time: float = 0.15        # off-stage: how long Rush hangs after the burst before falling again
 @export var stage_center_x: float = 576.0       # off-stage burst sends enemies away from this x
+@export var snare_whip_reach_up := 90.0
+@export var flint_wave_height := 64.0
+@export var snare_whip_length := 300.0
 var super_meter: float = 0.0
 var is_super: bool = false
 var super_attack_done: bool = false
@@ -335,7 +340,7 @@ func get_spawn_position() -> Vector2:
 
 
 func equip_starting_weapon() -> void:
-	if start_with_pistol and pistol != null:
+	if start_with_pistol and pistol != null and not in_lobby:
 		weapon = pistol
 		ammo = pistol.max_ammo
 	else:
@@ -377,7 +382,9 @@ func melee(targets: Array, damage: float, knockback_strength: float, attack_name
 	start_attack_anim("punch")
 	print("P%d used %s (%d target(s))" % [player_number, attack_name, targets.size()])
 	for target in targets:
-		if target.take_hit(damage, Vector2(facing, 0), knockback_strength):
+		if in_lobby:
+			target.take_hit(0.0, Vector2(facing, 0), lobby_shove_knockback, -1, -1, 0.0)
+		elif target.take_hit(damage, Vector2(facing, 0), knockback_strength):
 			add_super(damage * super_gain_dealt)
 
 
@@ -571,6 +578,11 @@ func apply_fighter() -> void:
 	call_deferred("apply_duplicate_tint")
 	
 func apply_duplicate_tint() -> void:
+	if fighter.use_player_color:
+		visual.self_modulate = Game.PLAYER_COLORS[player_number - 1]
+		return
+	if in_lobby:
+		return
 	var copies_before := 0
 	for other in get_tree().get_nodes_in_group("players"):
 		if other != self and other.fighter == fighter and other.player_number < player_number:
@@ -598,6 +610,8 @@ func add_player_tag() -> void:
 
 
 func start_super() -> void:
+	if in_lobby:
+		return
 	var sf := visual.sprite_frames
 	if sf == null or not sf.has_animation("super") or sf.get_animation_loop("super"):
 		push_warning("%s has no non-looping 'super' animation" % fighter.fighter_name)
@@ -814,21 +828,34 @@ func tomb_quake_knockback() -> float:
 func snare_super(frame: int, new_frame: bool) -> void:
 	if not (new_frame and frame == 4):
 		return
-	var nearest = null  # first enemy along the whip
-	for target in get_enemies_in_box(Vector2(190, 0), Vector2(380, 50)):
+	var top := -snare_whip_reach_up
+	var bottom := 25.0
+	var box_offset := Vector2(snare_whip_length / 2.0, (top + bottom) / 2.0)
+	var box_size := Vector2(snare_whip_length, bottom - top)
+	var nearest = null
+	for target in get_enemies_in_box(box_offset, box_size):
 		if nearest == null or absf(target.global_position.x - global_position.x) < absf(nearest.global_position.x - global_position.x):
 			nearest = target
-	var whip_end := global_position + Vector2(380 * facing, 0)
+	var whip_end := global_position + Vector2(snare_whip_length * facing, 0)
 	if nearest:
-		whip_end = Vector2(nearest.global_position.x, global_position.y)
-		if nearest.take_hit(4, Vector2(facing, 0), 0):  # 0 knockback, the root zeroes it anyway
+		whip_end = nearest.global_position
+		if nearest.take_hit(4, Vector2(facing, 0), 0):
 			nearest.apply_root(1.5)
-	var whip := Line2D.new()  # quick whip line, removed after 0.15s
-	whip.top_level = true  # draw in world coordinates, ignore any flipping
+	var near_corner := global_position + Vector2(0, bottom)
+	var far_corner := global_position + Vector2(snare_whip_length * facing, top)
+	var area := Polygon2D.new()
+	area.top_level = true
+	area.color = Color(0.3, 0.9, 0.75, 0.25)
+	area.polygon = PackedVector2Array([near_corner, Vector2(far_corner.x, near_corner.y), far_corner, Vector2(near_corner.x, far_corner.y)])
+	add_child(area)
+
+	var whip := Line2D.new()
+	whip.top_level = true
 	whip.width = 4.0
 	whip.default_color = Color(0.3, 0.9, 0.75)
 	whip.points = PackedVector2Array([global_position, whip_end])
 	add_child(whip)
+	get_tree().create_timer(0.15).timeout.connect(area.queue_free)
 	get_tree().create_timer(0.15).timeout.connect(whip.queue_free)
 
 
@@ -884,10 +911,12 @@ func frost_wave() -> void:
 	bullet.knockback_strength = 425.0 # sniper is 600, can KO
 	bullet.lifetime = 1.0
 	bullet.modulate = Color(0.4, 1.0, 1.0) # cyan
-	bullet.scale = Vector2(3, 2)
+	bullet.scale = Vector2(3, flint_wave_height / 4.0)
+	bullet.get_node("Polygon2D").scale.y = 4.0 / 3.39
 	bullet.shooter = self
 	bullet.pierce = true
 	bullet.builds_meter = false  # a super shouldn't refill the meter
 	bullet.min_hitstun = super_time_left(visual.frame) + combo_window  # comboable: stunned until after Flint can move
-	bullet.position = get_parent().to_local(global_position + Vector2(facing * 30, 0))
+	var rise := (flint_wave_height - 8.0)/2.0
+	bullet.position = get_parent().to_local(global_position + Vector2(facing * 30, -rise))
 	get_parent().add_child(bullet)

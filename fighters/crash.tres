@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FighterData" format=3 uid="uid://oh2kv20lagxd"]
+
+[ext_resource type="Script" uid="uid://d1a3yrwc2q50f" path="res://fighters/fighter_data.gd" id="1_gfyt7"]
+[ext_resource type="SpriteFrames" uid="uid://dooovjqoboadk" path="res://assets/art/characters/crash_frames.tres" id="2_h0j8r"]
+
+[resource]
+script = ExtResource("1_gfyt7")
+fighter_name = "Crash"
+role = "Dummy"
+sprite_frames = ExtResource("2_h0j8r")
+sprite_offset = Vector2(0, -1)
+use_player_color = true
+jump_velocity = -650.0
+metadata/_custom_type_script = "uid://d1a3yrwc2q50f"
