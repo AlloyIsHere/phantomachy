@@ -1,6 +1,8 @@
 extends Node2D
 
 const PLAYER_SCENE := preload("res://player/player.tscn")
+const HALL := preload("res://lobby/hall.gd")
+const SLOT_ART := preload("res://lobby/slot_art.gd")
 const SPAWN_X := [576.0, 416.0, 736.0, 256.0]
 const PLAQUE_X := [276.0, 476.0, 676.0, 876.0]
 
@@ -13,6 +15,7 @@ var players: Array = [null, null, null, null]
 var plaque_labels: Array = []
 var lantern_glasses: Array = []
 var lantern_glows: Array = []
+var slot_arts: Array = []
 @export var plaque_y: float = 130.0
 @export var unlit_color: Color = Color("18161f")
 
@@ -22,6 +25,7 @@ func _ready() -> void:
 	add_wall(Rect2(0, 600, 1152, 48))
 	add_wall(Rect2(0, 0, 32, 600))
 	add_wall(Rect2(1120, 0, 32, 600))
+	add_child(HALL.new())  # decoration, behind the plaques and players
 	add_spawn_points()
 	for i in 4:
 		add_plaque(i)
@@ -78,12 +82,20 @@ func add_plaque(index: int) -> void:
 	lantern_glasses.append(add_rect(Rect2(x - 9, plaque_y - 53, 18, 30), unlit_color))
 	
 	add_rect(Rect2(x - 80, plaque_y, 160, 60), stone_color)
+	var art := SLOT_ART.new()  # decoration, over the rects and under the text
+	art.position = Vector2(x, plaque_y)
+	art.player_color = color
+	add_child(art)
+	slot_arts.append(art)
 	var label := Label.new()
 	label.position = Vector2(x - 80, plaque_y)
 	label.size = Vector2(160, 60)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_color", color)
+	label.add_theme_font_size_override("font_size", 18)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 4)
 	add_child(label)
 	plaque_labels.append(label)
 	
@@ -98,6 +110,7 @@ func update_slot(index: int) -> void:
 		plaque_labels[index].text = "P%d\nPress %s to join" % [index + 1, Game.KEYS[index]["jump"]]
 	lantern_glasses[index].color = Game.PLAYER_COLORS[index] if joined else unlit_color
 	lantern_glows[index].visible = joined
+	slot_arts[index].set_lit(joined)
 
 
 func add_rect(rect: Rect2, color: Color) -> ColorRect:
