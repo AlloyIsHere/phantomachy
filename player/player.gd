@@ -49,6 +49,8 @@ const BULLET_SCENE = preload("res://weapons/bullet.tscn")
 @export var tomb_quake_shake: float = 0.5
 @export var hit_flash_time: float = 0.08
 @export var hit_flash_color: Color = Color(3, 3, 3)
+@export var in_lobby: bool = false
+@export var lobby_shove_knockback: float = 300.0
 
 
 var facing: int = 1
@@ -338,7 +340,7 @@ func get_spawn_position() -> Vector2:
 
 
 func equip_starting_weapon() -> void:
-	if start_with_pistol and pistol != null:
+	if start_with_pistol and pistol != null and not in_lobby:
 		weapon = pistol
 		ammo = pistol.max_ammo
 	else:
@@ -380,7 +382,9 @@ func melee(targets: Array, damage: float, knockback_strength: float, attack_name
 	start_attack_anim("punch")
 	print("P%d used %s (%d target(s))" % [player_number, attack_name, targets.size()])
 	for target in targets:
-		if target.take_hit(damage, Vector2(facing, 0), knockback_strength):
+		if in_lobby:
+			target.take_hit(0.0, Vector2(facing, 0), lobby_shove_knockback, -1, -1, 0.0)
+		elif target.take_hit(damage, Vector2(facing, 0), knockback_strength):
 			add_super(damage * super_gain_dealt)
 
 
@@ -574,6 +578,11 @@ func apply_fighter() -> void:
 	call_deferred("apply_duplicate_tint")
 	
 func apply_duplicate_tint() -> void:
+	if fighter.use_player_color:
+		visual.self_modulate = Game.PLAYER_COLORS[player_number - 1]
+		return
+	if in_lobby:
+		return
 	var copies_before := 0
 	for other in get_tree().get_nodes_in_group("players"):
 		if other != self and other.fighter == fighter and other.player_number < player_number:
@@ -601,6 +610,8 @@ func add_player_tag() -> void:
 
 
 func start_super() -> void:
+	if in_lobby:
+		return
 	var sf := visual.sprite_frames
 	if sf == null or not sf.has_animation("super") or sf.get_animation_loop("super"):
 		push_warning("%s has no non-looping 'super' animation" % fighter.fighter_name)

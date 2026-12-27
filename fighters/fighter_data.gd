@@ -8,6 +8,7 @@ extends Resource
 @export var sprite_frames: SpriteFrames
 @export var sprite_scale: float = 0.6
 @export var sprite_offset: Vector2 = Vector2.ZERO
+@export var use_player_color: bool = false
 
 @export_group("Movement")
 @export var move_speed: float = 350.0
